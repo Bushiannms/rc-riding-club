@@ -1474,8 +1474,8 @@ function findAct(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&h
   if(nr(places.saida,26))return{k:'viajar',t:'Autoestrada M1 · viajar'};
   if(!M){const mi=matchInfo();if(mi&&mi.active&&!mi.played&&mi.playLeft>0&&nr(mi.st,44))return{k:'fut',t:`⚽ ${LL('Entrar em campo','Take the pitch')}: ${mi.home} vs ${mi.away}`,mi}}
   if(!M&&nr(places.apostas,34))return{k:'bet',t:LL('Casa de apostas','Betting shop')};
-  if(!M)for(const v of V)if(v.rival&&nr(v,46))return{k:'rival',t:`${v.rival.n} · ${LL('desafio','challenge')}: ${rivalLabel(v.rival.k)}`,rv:v};
-  if(!M)for(const n of npcs)if(npcOK(n)&&nr(n,24))return{k:'npc',t:'Falar com '+n.n,npc:n};
+  if(!M)for(const v of V)if(v.rival&&nr(v,26))return{k:'rival',t:`${v.rival.n} · ${LL('desafio','challenge')}: ${rivalLabel(v.rival.k)}`,rv:v};
+  if(!M)for(const n of npcs)if(npcOK(n)&&nr(n,14))return{k:'npc',t:'Falar com '+n.n,npc:n};
   if(!M&&nr(places.cafe,28)&&cafeCD<=0)return{k:'cafe',t:'Tirar bicas'};
   if(!M&&wanted==0&&nr(places.encontro,34))return{k:'drag',t:'Arrancada · aposta £'+Math.min(100,Math.floor(money))};
   return null}
