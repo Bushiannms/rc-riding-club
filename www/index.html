@@ -1469,15 +1469,15 @@ function timers(dt){if(tT>0){tT-=dt;if(tT<=0)$('toast').classList.remove('on')}i
 // ================= atividades =================
 function findAct(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&hyp(p.x-P.x,p.y-P.y)<r;
   if(M){const st=M.steps[M.i];if(st.go&&st.mg&&nr(st.go,32))return null}
-  if(nr(places.garagem,28))return{k:'garagem',t:'Entrar na garagem'};
-  for(const q of['posto','posto2'])if(nr(places[q],44)&&P.fuel<ST.fuelMax-2)return{k:'bomba',t:'Abastecer'};
-  if(nr(places.saida,26))return{k:'viajar',t:'Autoestrada M1 · viajar'};
-  if(!M){const mi=matchInfo();if(mi&&mi.active&&!mi.played&&mi.playLeft>0&&nr(mi.st,44))return{k:'fut',t:`⚽ ${LL('Entrar em campo','Take the pitch')}: ${mi.home} vs ${mi.away}`,mi}}
-  if(!M&&nr(places.apostas,34))return{k:'bet',t:LL('Casa de apostas','Betting shop')};
+  if(nr(places.garagem,18))return{k:'garagem',t:'Entrar na garagem'};
+  for(const q of['posto','posto2'])if(nr(places[q],26)&&P.fuel<ST.fuelMax-2)return{k:'bomba',t:'Abastecer'};
+  if(nr(places.saida,18))return{k:'viajar',t:'Autoestrada M1 · viajar'};
+  if(!M){const mi=matchInfo();if(mi&&mi.active&&!mi.played&&mi.playLeft>0&&nr(mi.st,30))return{k:'fut',t:`⚽ ${LL('Entrar em campo','Take the pitch')}: ${mi.home} vs ${mi.away}`,mi}}
+  if(!M&&nr(places.apostas,18))return{k:'bet',t:LL('Casa de apostas','Betting shop')};
   if(!M)for(const v of V)if(v.rival&&nr(v,26))return{k:'rival',t:`${v.rival.n} · ${LL('desafio','challenge')}: ${rivalLabel(v.rival.k)}`,rv:v};
   if(!M)for(const n of npcs)if(npcOK(n)&&nr(n,14))return{k:'npc',t:'Falar com '+n.n,npc:n};
-  if(!M&&nr(places.cafe,28)&&cafeCD<=0)return{k:'cafe',t:'Tirar bicas'};
-  if(!M&&wanted==0&&nr(places.encontro,34))return{k:'drag',t:'Arrancada · aposta £'+Math.min(100,Math.floor(money))};
+  if(!M&&nr(places.cafe,18)&&cafeCD<=0)return{k:'cafe',t:'Tirar bicas'};
+  if(!M&&wanted==0&&nr(places.encontro,22))return{k:'drag',t:'Arrancada · aposta £'+Math.min(100,Math.floor(money))};
   return null}
 function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey='';
   if(k=='garagem')openShop();
