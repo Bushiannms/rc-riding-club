@@ -96,7 +96,7 @@ body .go{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shad
 body .go.alt{background:linear-gradient(90deg,#c8241a 0 8px,#262b31 8px)}
 body .buy{clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);font-style:italic}
 body .it{background:linear-gradient(90deg,#1c2025,#16191d);border-left:4px solid #c8241a}
-body #slots .it{border-left-color:#ffd02a}#bigPlay{font-size:30px!important;padding:16px 10px!important;margin:6px 0 10px!important;animation:bpP 1.6s ease-in-out infinite}@keyframes bpP{50%{transform:scale(1.04);filter:brightness(1.12)}}
+body #slots .it{border-left-color:#ffd02a}#tutSkip{margin-top:6px;font:700 13px 'Pixelify Sans',monospace;background:#2a2d33;color:#ffd02a;border:2px solid #000;padding:4px 10px;cursor:pointer;pointer-events:auto}#tutSkip.hide{display:none}#bigPlay{font-size:30px!important;padding:16px 10px!important;margin:6px 0 10px!important;animation:bpP 1.6s ease-in-out infinite}@keyframes bpP{50%{transform:scale(1.04);filter:brightness(1.12)}}
 body .ov.on{place-items:safe center}
 @media(max-height:520px){#logo{width:150px;margin-top:4px}body .panel h1{font-size:34px}}
 body .buy[disabled]{background:#3a443d}
@@ -178,7 +178,7 @@ body.ui-open .pad,body.ui-open #act,body.ui-open #offer,body.ui-open #gauge{disp
   <button class="hb" id="menuB" type="button">Menu</button>
   
 </div>
-<div id="pager" class="hide"><div class="pt"><span id="pgWho"></span><span id="pgTime"></span></div><div id="pgTxt"></div><div id="pgExtra"></div></div>
+<div id="pager" class="hide"><div class="pt"><span id="pgWho"></span><span id="pgTime"></span></div><div id="pgTxt"></div><div id="pgExtra"></div><button id="tutSkip" class="hide" type="button">Saltar tutorial ⏭</button></div>
 <canvas id="gauge" class="hide" width="72" height="66"></canvas>
 <button id="act" class="hide" type="button"></button>
 <div id="toast" class="ts"></div>
@@ -293,10 +293,11 @@ body.ui-open .pad,body.ui-open #act,body.ui-open #offer,body.ui-open #gauge{disp
 'use strict';
 // ================= básicos =================
 const T=32,N=66,DX=[1,0,-1,0],DY=[0,1,0,-1],PI=Math.PI;
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);const WEB0=!window.Capacitor&&!window.tizen&&!/[?&]tv=1/.test(location.search);
 // ================= idiomas (inglês obrigatório na CrazyGames) =================
 let LANG='pt';
 const TR_P=[
+["Saltar tutorial ⏭","Skip tutorial ⏭"],
 // interface
 ["Cidade · 125cc · Londres","City · 125cc · London"],
 ["Faz missões para o grupo nas cabines telefónicas, ganha libras, melhora a tua 125 na Garagem do Tiago e não percas o respeito da malta.","Do missions for the club at the phone boxes, earn pounds, upgrade your 125 at Tiago's Garage and don't lose the crew's respect."],
@@ -416,7 +417,7 @@ function trInit(){TR_M=new Map(TR_P);const keys=[...TR_M.keys()].sort((a,b)=>b.l
 function TT(s){if(LANG=='pt'||!s||!TR_RE)return s;for(const[r,v]of TR_R)s=s.replace(r,v);return s.replace(TR_RE,m=>TR_M.has(m)?TR_M.get(m):m)}
 function trNode(n){if(n.nodeType==3){const t=TT(n.data);if(t!==n.data)n.data=t}else if(n.nodeType==1&&n.tagName!='SCRIPT'&&n.tagName!='STYLE'){for(const c of n.childNodes)trNode(c)}}
 function langInit(){let l=null;try{l=localStorage.getItem('rc-lang')}catch(e){}
-  if(l!='pt'&&l!='en'){let loc='';try{const u=CG()&&CG().user;loc=(u&&u.systemInfo&&u.systemInfo.locale)||''}catch(e){}if(!loc)loc=navigator.language||'en';l=/^pt/i.test(loc)?'pt':'en'}
+  if(l!='pt'&&l!='en'){let loc='';try{const u=CG()&&CG().user;loc=(u&&u.systemInfo&&u.systemInfo.locale)||''}catch(e){}if(!loc)loc=CG()?'en':(navigator.language||'en');l=/^pt/i.test(loc)?'pt':'en'}
   LANG=l;document.documentElement.lang=l;
   const lb=LANG=='pt'?'Language: English':'Idioma: Português';['mLang','sLang'].forEach(id=>{const b=$(id);if(b)b.textContent=lb});
   if(LANG!='pt'){trInit();trNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}}
@@ -537,7 +538,7 @@ for(let by=0;by<8;by++)for(let bx=0;bx<8;bx++){
   if(sp=='jardins'){fill(ix,iy,4,4,8);fill(ix,iy+1,1,2,5);fill(ix+3,iy+1,1,2,5);deco.push({t:'fountain',x:(ix+2)*T,y:(iy+1)*T},{t:'fountain',x:(ix+2)*T,y:(iy+3)*T});pigeonSpots.push(P2(2,2));places.jardins={...P2(2,2),name:'Jardins de Água'};continue}
   if(sp=='fabrica'){addB(ix,iy,4,3,{f:.09,k:'arm',label:'FÁBRICA DE CADEIRAS',roof:'#8a7a60',wall:'#a08060'});fill(ix,iy+3,4,1,7);parkSpots.push({type:'lorry',col:'#2f5fa8',x:(ix+1.2)*T,y:(iy+3.5)*T,a:0});places.fabrica={...P2(2,4.5),name:'Fábrica'};continue}
   if(sp&&sp.startsWith('estadio')){const[,lab,col,team,nm]=sp.split('|');const o={style:'stand',f:.12,wall:'#8a8f99',roof:col||cfg.team||'#c8241a'};addB(ix,iy,4,1,{...o,label:lab||'ESTÁDIO'});addB(ix,iy+3,4,1,o);addB(ix,iy+1,1,2,o);addB(ix+3,iy+1,1,2,o);deco.push({t:'minipitch',x:(ix+1)*T,y:(iy+1)*T});const pl={...P2(2,-.5),name:nm||'Estádio',team:team||'RC '+cfg.name};places.estadios=places.estadios||[];places.estadios.push(pl);if(!places.estadio)places.estadio=pl;continue}
-  if(sp=='apostas'){addB(ix,iy,4,2,{f:.08,label:'APOSTAS',roof:'#1a5a2a',wall:'#d8d0c0',shop:'#1a7a3a'});fill(ix,iy+2,4,2,8);deco.push({t:'bench',x:(ix+1)*T,y:(iy+3)*T});places.apostas={...P2(2,2.5),name:'Casa de apostas'};continue}
+  if(sp=='apostas'){addB(ix,iy,4,2,{f:.08,label:WEB0?'QUIOSQUE':'APOSTAS',roof:'#1a5a2a',wall:'#d8d0c0',shop:'#1a7a3a'});fill(ix,iy+2,4,2,8);deco.push({t:'bench',x:(ix+1)*T,y:(iy+3)*T});places.apostas={...P2(2,2.5),name:'Casa de apostas'};continue}
   if(sp=='shopping'){addB(ix,iy,4,4,{glass:1,f:.18,label:'CENTRO COMERCIAL',shop:rpick(AWN)});places.shopping={...P2(2,4.5),name:'Centro comercial'};continue}
   if(!cfg.london){const r=R(),edge=bx==0||bx==7||by==0||by==7;
     if(edge&&r<cfg.rural){fill(ix,iy,4,4,10);if(R()<.45)addB(ix+(R()<.5?0:2),iy+(R()<.5?0:2),2,2,{style:'pitch',f:.06,roof:'#8a2a20',wall:'#7a5a3a'});else treeAt((ix+R()*4)*T,(iy+R()*4)*T);continue}
@@ -1016,6 +1017,7 @@ function part(x,y,vx,vy,l,c,s){if(parts.length<260)parts.push({x,y,vx,vy,l,ml:l,
 
 // ================= áudio =================
 let AC=null,eng=null,engG=null,sir=null,sirG=null,master=null;
+['click','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{try{if(AC&&AC.state=='suspended')AC.resume()}catch(_){}},true));
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=vol();master.connect(AC.destination);
   eng=AC.createOscillator();eng.type='sawtooth';const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=650;engG=AC.createGain();engG.gain.value=0;eng.connect(f);f.connect(engG);engG.connect(master);eng.start();
   sir=AC.createOscillator();sir.type='square';sirG=AC.createGain();sirG.gain.value=0;const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=1600;sir.connect(f2);f2.connect(sirG);sirG.connect(master);sir.start();musInit()}catch(e){AC=null}}
@@ -1026,6 +1028,7 @@ function sfx(k){if(!AC||!save.sound)return;try{const t=AC.currentTime,o=AC.creat
 // ================= monetização =================
 // Configuração para publicar: merchUrl = site da loja do clube; IDs AdMob de teste da Google (trocar pelos teus antes de publicar no Google Play)
 const CFG={ads:true,merchUrl:'',admobRewarded:'ca-app-pub-3940256099942544/5224354917',admobInter:'ca-app-pub-3940256099942544/1033173712'};
+if(WEB0){const t=document.querySelector('#phTabs .tab[data-p="sorte"]');if(t)t.style.display='none'}
 if(!CFG.merchUrl){const t=document.querySelector('#tabs .tab[data-t="merch"]');if(t)t.style.display='none'}
 const CG=()=>window.CrazyGames&&window.CrazyGames.SDK||null,CAP=()=>window.Capacitor&&window.Capacitor.Plugins||null;
 let adBusy=false,lastMid=Date.now(),offer=null,offerKey='',gpState=null,dailyOffer=null;
@@ -1480,7 +1483,7 @@ function findAct(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&h
   for(const q of['posto','posto2'])if(nr(places[q],26)&&P.fuel<ST.fuelMax-2)return{k:'bomba',t:'Abastecer'};
   if(nr(places.saida,18))return{k:'viajar',t:'Autoestrada M1 · viajar'};
   if(!M){const mi=matchInfo();if(mi&&mi.active&&!mi.played&&mi.playLeft>0&&nr(mi.st,30))return{k:'fut',t:`⚽ ${LL('Entrar em campo','Take the pitch')}: ${mi.home} vs ${mi.away}`,mi}}
-  if(!M&&nr(places.apostas,18))return{k:'bet',t:LL('Casa de apostas','Betting shop')};
+  if(!M&&!WEBG()&&nr(places.apostas,18))return{k:'bet',t:LL('Casa de apostas','Betting shop')};
   if(!M)for(const v of V)if(v.rival&&nr(v,26))return{k:'rival',t:`${v.rival.n} · ${LL('desafio','challenge')}: ${rivalLabel(v.rival.k)}`,rv:v};
   if(!M)for(const n of npcs)if(npcOK(n)&&nr(n,14))return{k:'npc',t:'Falar com '+n.n,npc:n};
   if(!M&&nr(places.cafe,18)&&cafeCD<=0)return{k:'cafe',t:'Tirar bicas'};
@@ -2062,7 +2065,7 @@ const LUCK={
  roda:{n:['Roda da Sorte','Wheel of Fortune'],c:10,p:[[['£200','£200'],30,{m:200}],[['£500','£500'],20,{m:500}],[['£1000','£1,000'],10,{m:1000}],[['💎5','💎5'],15,{g:5}],[['💎25','💎25'],4,{g:25}],[['Melhoria grátis','Free upgrade'],11,{up:1}],[['Depósito cheio e mota reparada','Full tank and bike repaired'],10,{fix:1}]]},
  rasp:{n:['Raspadinha','Scratch card'],c:5,p:[[['Nada','Nothing'],40,{}],[['£150','£150'],35,{m:150}],[['£600','£600'],15,{m:600}],[['💎10','💎10'],9,{g:10}],[['💎50','💎50'],1,{g:50}]]},
  caixa:{n:['Caixa misteriosa','Mystery box'],c:25,rare:1}};
-function luckBlocked(){let cc='';try{const u=CG()&&CG().user;cc=(u&&u.systemInfo&&u.systemInfo.countryCode)||''}catch(e){}if(!cc){const m=/-([A-Z]{2})$/i.exec(navigator.language||'');cc=m?m[1]:''}return/^(BE|NL)$/i.test(cc)}
+function luckBlocked(){if(WEBG())return true;let cc='';try{const u=CG()&&CG().user;cc=(u&&u.systemInfo&&u.systemInfo.countryCode)||''}catch(e){}if(!cc){const m=/-([A-Z]{2})$/i.exec(navigator.language||'');cc=m?m[1]:''}return/^(BE|NL)$/i.test(cc)}
 function luckPlay(k){const L_=LUCK[k];if(luckBlocked())return;if(!gemPay(L_.c))return;let txt;
   if(L_.rare){const c=RARE.filter(r=>!rareOwned(r));if(!c.length){gemAdd(15);txt=LL('Já tens tudo! +💎15 de volta','You have everything! +💎15 back')}else{const r=pick(c);save.rare=save.rare||[];save.rare.push({t:r.t,c:r.c});txt=LL(r.n[0],r.n[1])+' · '+LL('vê na Pintura da garagem','find it in the garage Paint tab')}}
   else{let x=Math.random()*100;let pr=L_.p[L_.p.length-1];for(const q of L_.p){if(x<q[1]){pr=q;break}x-=q[1]}const e=pr[2];txt=LL(pr[0][0],pr[0][1]);
@@ -2100,11 +2103,13 @@ const TUT=[['Bem-vindo ao RC, {n}! Antes de tudo, mostra-me que sabes andar: ace
  ['O clube organiza-se no telemóvel. Abre-o: botão 📱 à esquerda.','The club runs on the phone. Open it: 📱 button on the left.'],
  ['Aceita a tua primeira missão em Missões. A malta conta contigo!','Accept your first mission in Missions. The crew is counting on you!']];
 let tutA=0,tutFast=0,tutPhone=0,tutShop=0,tutLA=null;
+$('tutSkip').onclick=e=>{e.stopPropagation();save.tutS=TUT.length;$('tutSkip').classList.add('hide');$('pager').classList.add('hide');store();if(!save.name)setTimeout(askName,600);else if(!save.intro){save.intro=1;setTimeout(introTalk,600)}};
 function tutTick(dt,sp){if(save.tutS==null||save.tutS>=TUT.length||!started)return;const s=save.tutS;let ok=false;
   if(tutLA!=null&&sp>15)tutA+=Math.abs(angDiff(P.a,tutLA));tutLA=P.a;
   if(s==0)ok=sp>70;else if(s==1)ok=tutA>1.3;else if(s==2){if(sp>50)tutFast=1;ok=tutFast&&sp<8}else if(s==3)ok=tutPhone;else if(s==4)ok=!!M;
   if(s!=1&&!ok)tutA=0;
   if(ok){save.tutS++;sfx('pick');if(save.tutS>=TUT.length){gemAdd(10);bigToast(LL('TUTORIAL CONCLUÍDO','TUTORIAL COMPLETE'),'+💎10');store();if(!save.name)setTimeout(askName,2600);else if(!save.intro){save.intro=1;setTimeout(introTalk,2600)}}else toast(LL('Boa!','Nice!'))}
+  {const sk=$('tutSkip');const on=save.tutS<TUT.length&&!M;if(sk.classList.contains('hide')==on)sk.classList.toggle('hide',!on)}
   if(!M&&save.tutS<TUT.length){const t=TUT[save.tutS],tx=LL(t[0],t[1]).replace('{n}',save.name||'Rider'),w='Marco Martins · '+(save.tutS+1)+'/'+TUT.length;if($('pgTxt').textContent!=tx){$('pgWho').textContent=w;$('pgTxt').textContent=tx}}}
 
 // ---------- buzinas ----------
@@ -2163,7 +2168,7 @@ function playMatch(mi){mgOpen('futebol',{home:mi.home,away:mi.away},r=>{if(r.qui
 
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 let futBT=0;function futBtn(mi){futBT-=1;if(futBT>0)return;futBT=20;const b=$('futB');if(!started||!mi||(save.tutS||0)<TUT.length||!save.intro||(!mi.active&&mi.secsTo>150)||(mi.active&&mi.playLeft<=0&&!save.bet)){b.classList.add('hide');return}b.classList.remove('hide');
-  $('futC').textContent=!mi.active?LL(`Jogo em ${mmss(mi.secsTo)}`,`Match in ${mmss(mi.secsTo)}`):mi.betLeft>0?`${mi.minute}' · ${LL('apostas','bets')} ${mmss(mi.betLeft)}`:mi.playLeft>0&&!mi.played?`${mi.minute}' · ${LL('jogar','play')} ${mmss(mi.playLeft)}`:`${mi.minute}' · ${mi.curH}-${mi.curA}`}
+  $('futC').textContent=!mi.active?LL(`Jogo em ${mmss(mi.secsTo)}`,`Match in ${mmss(mi.secsTo)}`):mi.betLeft>0&&!WEBG()?`${mi.minute}' · ${LL('apostas','bets')} ${mmss(mi.betLeft)}`:mi.playLeft>0&&!mi.played?`${mi.minute}' · ${LL('jogar','play')} ${mmss(mi.playLeft)}`:`${mi.minute}' · ${mi.curH}-${mi.curA}`}
 $('futB').onclick=()=>{const mi=matchInfo();if(!mi)return;const lines=[`⚽ ${mi.home} ${mi.active?mi.curH+'-'+mi.curA:'vs'} ${mi.away}`,mi.active?`${mi.minute}' · ${mi.st.name}`:LL(`Começa daqui a ${mmss(mi.secsTo)} no ${mi.st.name}`,`Starts in ${mmss(mi.secsTo)} at ${mi.st.name}`),
    mi.active&&mi.betLeft>0?LL(`Apostas abertas durante mais ${mmss(mi.betLeft)}.`,`Betting open for another ${mmss(mi.betLeft)}.`):LL('Apostas: abrem no início do jogo e fecham aos 60 minutos.','Betting: opens at kick-off and closes at 60 minutes.'),
    mi.active&&mi.playLeft>0&&!mi.played?LL(`Podes entrar em campo durante mais ${mmss(mi.playLeft)}: vai ao estádio (ponto branco).`,`You can take the pitch for another ${mmss(mi.playLeft)}: go to the stadium (white dot).`):LL('Para jogar, vai ao estádio durante o jogo (até aos 80 minutos).','To play, go to the stadium during the match (until 80 minutes).')];
@@ -2579,8 +2584,8 @@ function begin(fresh){if(fresh){save=DEF();try{STORE.removeItem(KEY())}catch(e){
   if(!save.tut){save.tut=1;const tips=save.tutS<TUT.length?[]:[LL('Toca no 📱 para abrir o telemóvel e escolher missões.','Tap 📱 to open your phone and pick missions.'),'Para nos sítios com marcador para abastecer, tirar cafés ou entrar na garagem.','Foge à polícia pelos parques: os carros não entram.'];tips.forEach((t,i)=>setTimeout(()=>toast(t),6500+i*4200))}
 }
 $('play').onclick=()=>begin(false);$('newG').onclick=()=>begin(true);
-addEventListener('keydown',e=>{if(mg.on){if(e.code=='Space'||e.code=='Enter'){if(!e.repeat)mg.press=true;mg.hold=true;e.preventDefault()}if(e.code=='Escape')$('mgB').click();return}keys[e.code]=true;if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault();if(started&&!paused&&e.code=='KeyE')doAct();if(started&&e.code=='KeyZ')$('zoomB').click();
-  if(!started)return;if(e.code=='KeyP'||e.code=='Escape'){if($('menu').classList.contains('on'))$('mCont').click();else if(!paused)$('menuB').click()}if(e.code=='KeyM'){if($('mapOv').classList.contains('on'))$('mapClose').click();else if(!paused)openMap()}});
+addEventListener('keydown',e=>{if(mg.on){if(e.code=='Space'||e.code=='Enter'){if(!e.repeat)mg.press=true;mg.hold=true;e.preventDefault()}if(e.code=='Escape'&&!WEB0||e.code=='KeyX')$('mgB').click();return}keys[e.code]=true;if(e.code.startsWith('Arrow')||e.code=='Space')e.preventDefault();if(started&&!paused&&e.code=='KeyE')doAct();if(started&&e.code=='KeyZ')$('zoomB').click();
+  if(!started)return;if(e.code=='KeyP'||(e.code=='Escape'&&!WEB0)){if($('menu').classList.contains('on'))$('mCont').click();else if(!paused)$('menuB').click()}if(e.code=='KeyM'){if($('mapOv').classList.contains('on'))$('mapClose').click();else if(!paused)openMap()}});
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code=='Space'||e.code=='Enter')mg.hold=false});
 const zoomLbl=()=>{$('zoomB').textContent='Zoom: '+LL(['afastado','normal','aproximado'][save.zoom==null?1:save.zoom],['far','normal','close'][save.zoom==null?1:save.zoom])};
 $('zoomB').onclick=()=>{save.zoom=((save.zoom==null?1:save.zoom)+1)%ZL.length;resize();zoomLbl();store()};
