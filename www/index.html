@@ -1589,15 +1589,15 @@ const MGK={
    bx(sc,7,.35,4,'#f2f2f2',0,3.3,0);bx(sc,7.02,.14,4.02,'#c8241a',0,3.22,0);bx(sc,.3,3.2,.3,'#e8e8e8',-3,1.6,-1.6);bx(sc,.3,3.2,.3,'#e8e8e8',3,1.6,-1.6);for(let i=-2;i<=2;i+=2)bx(sc,1,.04,.3,MBS('#fffbe0'),i,3.11,0);
    bx(sc,1.6,.25,1,'#7a7a76',-.6,.12,-.6);const pump=new TH.Group();sc.add(pump);pump.position.set(-.6,0,-.6);bx(pump,.8,1.7,.5,'#e8e8e8',0,1.1,0);bx(pump,.82,.3,.52,'#c8241a',0,1.95,0);bx(pump,.6,.2,.02,'#2f7a2a',0,.6,.26);
    s.scr=mk(48,24,()=>{});s.scrT=new TH.CanvasTexture(s.scr);s.scrT.magFilter=s.scrT.minFilter=TH.NearestFilter;const sm=new TH.Mesh(new TH.PlaneGeometry(.62,.31),new TH.MeshBasicMaterial({map:s.scrT}));sm.position.set(0,1.45,.26);pump.add(sm);
-   bx(pump,.14,.32,.1,'#2f2f33',.32,1,.3);const bk=bike3D(ST.col,save.helmet,false,ST.style);bk.position.set(.7,0,-.2);bk.rotation.y=PI/2;sc.add(bk);
-   const hm=new TH.MeshLambertMaterial({color:'#1a1a1a'}),A=new TH.Vector3(-.28,1,-.3),B=new TH.Vector3(.62,.98,-.15);for(let k=0;k<10;k++){const p0=A.clone().lerp(B,k/10),p1=A.clone().lerp(B,(k+1)/10);p0.y-=Math.sin(k/10*PI)*.45;p1.y-=Math.sin((k+1)/10*PI)*.45;const sg=new TH.Mesh(new TH.CylinderGeometry(.025,.025,p0.distanceTo(p1)+.01,5),hm);sg.position.copy(p0).lerp(p1,.5);sg.lookAt(p1);sg.rotateX(PI/2);sc.add(sg)}
-   bx(sc,.08,.08,.24,'#2fae3a',.66,.99,-.1);
+   bx(pump,.14,.32,.1,'#2f2f33',.32,1,.3);const bk=bike3D(ST.col,save.helmet,false,ST.style);bk.position.set(1.25,0,.55);bk.rotation.y=PI/2;sc.add(bk);
+   const hm=new TH.MeshLambertMaterial({color:'#1a1a1a'}),A=new TH.Vector3(-.28,1,-.3),B=new TH.Vector3(1.17,.98,.6);for(let k=0;k<10;k++){const p0=A.clone().lerp(B,k/10),p1=A.clone().lerp(B,(k+1)/10);p0.y-=Math.sin(k/10*PI)*.45;p1.y-=Math.sin((k+1)/10*PI)*.45;const sg=new TH.Mesh(new TH.CylinderGeometry(.025,.025,p0.distanceTo(p1)+.01,5),hm);sg.position.copy(p0).lerp(p1,.5);sg.lookAt(p1);sg.rotateX(PI/2);sc.add(sg)}
+   bx(sc,.08,.08,.24,'#2fae3a',1.21,.99,.65);
    bx(sc,6,2.6,2,'#c8372d',0,1.3,-6);bx(sc,6.02,.5,2.02,'#f2f2f2',0,2.4,-6);bx(sc,2.4,1.6,.05,MBS(day?'#9cc4e0':'#ffe2a0'),-1.2,1,-4.98);
    const sgn=new TH.Mesh(new TH.PlaneGeometry(4,.5),new TH.MeshBasicMaterial({map:ctex(64,8,x=>{px(x,'#111',0,0,64,8);x.font='700 7px "Pixelify Sans",monospace';x.fillStyle='#ffd02a';x.fillText('GASOLINA',12,7)})}));sgn.position.set(0,2.4,-4.98);sc.add(sgn);
    for(let k=0;k<9;k++)bx(sc,2+Math.random()*2,3+Math.random()*8,2,['#8a5a44','#6f7480','#a7a196'][k%3],-14+k*3.5,2.5,-13);
    s.start=P.fuel/ST.fuelMax*100;s.lv=s.start;s.rate=0;s.cost=0;s.cap=Math.min(104,s.start+money/(.0035*ST.fuelMax));s.drops=[];s.dm=MBS('#e8c040');
    s.end=()=>{const c=Math.min(money,s.cost*(s.perfect?.85:1)+(s.spilled?10:0));mgFinish({level:Math.min(100,s.lv),cost:Math.round(c*100)/100})};
-   mg.cam.position.set(3.3,2.2,3.5);mg.cam.lookAt(.1,1,-.4);mgUI('Posto de gasolina','','ENCHER','Pagar e sair');mgMsg('Mantém ENCHER premido e larga na zona verde. Atesto perfeito: 15% de desconto.')},
+   mg.cam.position.set(3.9,2.6,4.6);mg.cam.lookAt(.1,1,-.4);mgUI('Posto de gasolina','','ENCHER','Pagar e sair');mgMsg('Mantém ENCHER premido e larga na zona verde. Atesto perfeito: 15% de desconto.')},
   update(s,dt){
    if(!mg.done&&mg.hold&&s.lv<s.cap){s.rate=Math.min(55,s.rate+dt*32);s.lv+=Math.max(7,s.rate)*dt;if(Math.random()<.7){const d=new TH.Mesh(new TH.BoxGeometry(.03,.03,.03),s.dm);d.position.set(.66,.96,-.02);s.drops.push(d);mg.scene.add(d)}s.held=1}else s.rate=0;
    for(const d of s.drops)if(d.visible){d.position.y-=dt*1.3;if(d.position.y<.8)d.visible=false}
