@@ -211,6 +211,7 @@ body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed
   <div id="homeBody" class="items"></div>
   <button class="go" id="homeX" type="button">Sair de casa</button>
 </div></div>
+<div class="ov" id="pick"><div class="panel"><h2 id="pickT"></h2><p class="stat" id="pickM"></p><div id="pickB" style="display:flex;flex-direction:column;gap:8px"></div><button class="go" id="pickX" type="button" style="background:#2a2e38;color:#fff">✕</button></div></div>
 <div id="toast" class="ts"></div>
 <div id="big" class="ts"><div id="bigT"></div><div id="bigS"></div></div>
 <div class="pad l hide" id="padL">
@@ -275,7 +276,7 @@ body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed
   <button class="go alt" id="tClose" type="button">Ficar aqui</button>
 </div></div>
 <div class="ov" id="nameOv"><div class="panel"><h2>O teu nome</h2><p>Como te chamas no grupo do RC Riding Club?</p><input id="nameIn" maxlength="16" autocomplete="off" placeholder="Ex.: Ruben"><button class="go" id="nameOk" type="button">Começar</button></div></div>
-<div class="ov" id="daily"><div class="panel"><h2>Prémio diário</h2><p>Volta todos os dias: o 7.º dia dá 💎30!</p><div id="dGrid"></div><button class="go" id="dOk" type="button">Recolher</button></div></div>
+<div class="ov" id="daily"><div class="panel"><h2>Prémio diário</h2><p>Volta todos os dias: o 7.º dia dá 💎10!</p><div id="dGrid"></div><button class="go" id="dOk" type="button">Recolher</button></div></div>
 <div class="ov" id="betOv"><div class="panel"><h2>Casa de apostas</h2><p>Dinheiro: <b class="stat" id="betMoney"></b></p><div class="tabs" id="betTabs"><button class="tab" data-b="jogo" type="button">⚽ Jogo</button><button class="tab" data-b="rasp" type="button">Raspadinhas</button><button class="tab" data-b="euro" type="button">Eurocolhões</button></div><div id="betBody" class="items"></div><button class="go" id="betClose" type="button">Sair</button></div></div>
 <div class="ov" id="dlg"><div class="panel"><p class="stat" id="dlgWho"></p><p id="dlgTxt" class="dlgT"></p><div id="dlgOpts"></div></div></div>
 <div class="ov" id="phone"><div class="panel phone">
@@ -344,7 +345,7 @@ const TR_P=[
 ["Versão de demonstração: na versão publicada aparece aqui um vídeo. A recompensa é dada no fim.","Demo version: the published game shows a video here. The reward is given at the end."],
 ["Escolhe o destino. A viagem gasta gasolina e o relógio anda.","Choose a destination. The trip uses fuel and time passes."],
 ["Mapa da cidade","City map"],["Gravar agora","Save now"],["Mudar de save","Switch save"],["Voltar à estrada","Back to the road"],["Ficar aqui","Stay here"],
-["Garagem do Tiago","Tiago's Garage"],["Oficina do Tiago","Tiago's Workshop"],["Som: ligado","Sound: on"],["Som: desligado","Sound: off"],["Missões","Missions"],["Casa de apostas","Betting shop"],["⚽ Jogo","⚽ Match"],["Raspadinhas","Scratch cards"],["APOSTAS","BETTING"],["ESTÁDIO","STADIUM"],["TOQUE","KICK"],["REMATAR","SHOOT"],["Política de privacidade","Privacy policy"],["Volume da música","Music volume"],["Buzinas","Horns"],["Conquistas","Achievements"],["Pastéis de Belém", "Belém custard tarts"],["O Tio Manel quer pastéis de nata acabadinhos de sair do forno para a malta de Lisboa. Quentes e inteiros!", "Tio Manel wants custard tarts fresh out of the oven for the Lisbon crew. Hot and in one piece!"],["Apanha os pastéis na pastelaria.", "Pick up the tarts at the bakery."],["Leva-os ao encontro antes que arrefeçam.", "Take them to the meet-up before they go cold."],["Corrida das sete colinas", "Seven hills race"],["O Zé do Tuk jura que o tuk-tuk dele é mais rápido do que a tua mota. Prova o contrário pelas ruas de Lisboa.", "Zé do Tuk swears his tuk-tuk is faster than your bike. Prove him wrong through the streets of Lisbon."],["Francesinha a escaldar", "Scalding francesinha"],["A Dona Rosa fez uma francesinha para o presidente. O molho está a ferver: cuidado nas curvas!", "Dona Rosa made a francesinha for the president. The sauce is boiling: careful on the corners!"],["Apanha a francesinha no café.", "Pick up the francesinha at the café."],["Entrega-a sem entornar o molho.", "Deliver it without spilling the sauce."],["Arrancada na Ribeira", "Drag race at the Ribeira"],["O Rui das Tripas desafia-te para 400 metros junto ao Douro. Quem perder paga as tripas.", "Rui das Tripas challenges you to 400 metres by the Douro. Loser pays for the tripe."],["Vai à linha de partida junto ao rio.", "Go to the starting line by the river."],["Volta à Ilha", "Lap of the Island"],["O Kevin conhece cada curva da ilha. Corrida longa, sem rede: só os corajosos acabam.", "Kevin knows every corner of the island. Long race, no safety net: only the brave finish."],["Contrarrelógio TT", "TT time trial"],["A Moira cronometra-te: castelo, três curvas famosas e meta. Cada segundo conta.", "Moira is timing you: castle, three famous corners and the finish. Every second counts."],["Primeiro ao castelo.", "First to the castle."],["Curva", "Corner"],["Corta a meta no ponto de encontro!", "Cross the line at the meeting point!"],["A mota da tua juventude. 50cc de pura nostalgia (e barulho).", "The bike of your youth. 50cc of pure nostalgia (and noise)."],["Boxer de 1980. Nunca avaria, só faz pausas para café.", "A 1980 boxer. Never breaks down, just takes coffee breaks."],["Scooter clássica italiana. Vem com cesto para as natas.", "Classic Italian scooter. Comes with a basket for the tarts."],["Feita para a Ilha de Man: curvas, saltos e coragem.", "Built for the Isle of Man: corners, jumps and courage."],["Ilha de Man","Isle of Man"],["Lisboa","Lisbon"],["Edição especial do clube. A 125 mais rápida que existe, com néon por baixo.","Club special edition. The fastest 125 in existence, with neon underneath."],["Verde e vermelha, feita para o RC. Não precisa de carta.","Green and red, made for the RC. No licence needed."],["Aventureira imparável: não abranda na relva nem na floresta.","Unstoppable adventure bike: doesn't slow down on grass or in the forest."],["A mais rápida do jogo. Silenciosa como um fantasma… só que não.","The fastest in the game. Silent as a ghost… not really."],["Prémio diário","Daily reward"],["Volta todos os dias: o 7.º dia dá 💎30!","Come back every day: day 7 gives 💎30!"],["Recolher","Collect"],["Sorte","Luck"],["💎 Diamantes","💎 Diamonds"],["Sem anúncios","No ads"],["Grupo","Group"],["Clube","Club"],["História","Story"],["Rivais","Rivals"],["Viajar","Travel"],["Como jogar","How to play"],["Motas · Missões · Malta","Bikes · Missions · Mates"],["Faz missões, ganha uns trocos, humilha os rivais (com respeito), melhora a tua mota na Garagem do Tiago e transforma o RC no maior clube do mundo. O Marco Martins conta contigo. E com as bifanas.","Do missions, earn some cash, humble the rivals (respectfully), upgrade your bike at Tiago's Garage and turn the RC into the biggest club in the world. Marco Martins is counting on you. And on the sandwiches."],["atropelar peões tira respeito. E a tua avó também não ia gostar.","hitting pedestrians costs respect. Your gran wouldn't approve either."],["se te apanham a fazer asneiras, vêm atrás de ti. Foge pelos parques e calçadas (os carros deles não cabem), pinta a mota na Garagem do Tiago (£100) ou esconde-te no meio da malta no ponto de encontro. Dois toques fortes e o carro da polícia vai para a oficina.","if they catch you misbehaving, they come after you. Escape through parks and plazas (their cars don't fit), respray your bike at Tiago's Garage (£100) or hide among the crew at the meeting point. Two hard hits and the police car goes to the workshop."],["Conduz pela esquerda (sim, isto é Inglaterra). Abastece nos postos, que a mota não anda a café. Há 20 crachás escondidos pela cidade.","Drive on the left (yes, this is England). Fill up at petrol stations, the bike doesn't run on coffee. There are 20 badges hidden around town."],["O teu nome","Your name"],["Como te chamas no grupo do RC Riding Club?","What's your name in the RC Riding Club group?"],["Começar","Start"],["Ex.: Ruben","E.g. Ruben"],["Escolhe missões no telemóvel, desafia rivais, ganha libras, melhora a tua 125 na Garagem do Tiago e não percas o respeito da malta.","Pick missions on your phone, challenge rivals, earn pounds, upgrade your 125 at Tiago's Garage and don't lose the crew's respect."],["Pista de piões","Donut pad"],["Cavalinho","Wheelie"],["Desististe.","You gave up."],["Controlos: setas","Controls: arrows"],["Sensibilidade a virar","Steering sensitivity"],["Controlos: joystick","Controls: joystick"],["Som:","Sound:"],
+["Garagem do Tiago","Tiago's Garage"],["Oficina do Tiago","Tiago's Workshop"],["Som: ligado","Sound: on"],["Som: desligado","Sound: off"],["Missões","Missions"],["Casa de apostas","Betting shop"],["⚽ Jogo","⚽ Match"],["Raspadinhas","Scratch cards"],["APOSTAS","BETTING"],["ESTÁDIO","STADIUM"],["TOQUE","KICK"],["REMATAR","SHOOT"],["Política de privacidade","Privacy policy"],["Volume da música","Music volume"],["Buzinas","Horns"],["Conquistas","Achievements"],["Pastéis de Belém", "Belém custard tarts"],["O Tio Manel quer pastéis de nata acabadinhos de sair do forno para a malta de Lisboa. Quentes e inteiros!", "Tio Manel wants custard tarts fresh out of the oven for the Lisbon crew. Hot and in one piece!"],["Apanha os pastéis na pastelaria.", "Pick up the tarts at the bakery."],["Leva-os ao encontro antes que arrefeçam.", "Take them to the meet-up before they go cold."],["Corrida das sete colinas", "Seven hills race"],["O Zé do Tuk jura que o tuk-tuk dele é mais rápido do que a tua mota. Prova o contrário pelas ruas de Lisboa.", "Zé do Tuk swears his tuk-tuk is faster than your bike. Prove him wrong through the streets of Lisbon."],["Francesinha a escaldar", "Scalding francesinha"],["A Dona Rosa fez uma francesinha para o presidente. O molho está a ferver: cuidado nas curvas!", "Dona Rosa made a francesinha for the president. The sauce is boiling: careful on the corners!"],["Apanha a francesinha no café.", "Pick up the francesinha at the café."],["Entrega-a sem entornar o molho.", "Deliver it without spilling the sauce."],["Arrancada na Ribeira", "Drag race at the Ribeira"],["O Rui das Tripas desafia-te para 400 metros junto ao Douro. Quem perder paga as tripas.", "Rui das Tripas challenges you to 400 metres by the Douro. Loser pays for the tripe."],["Vai à linha de partida junto ao rio.", "Go to the starting line by the river."],["Volta à Ilha", "Lap of the Island"],["O Kevin conhece cada curva da ilha. Corrida longa, sem rede: só os corajosos acabam.", "Kevin knows every corner of the island. Long race, no safety net: only the brave finish."],["Contrarrelógio TT", "TT time trial"],["A Moira cronometra-te: castelo, três curvas famosas e meta. Cada segundo conta.", "Moira is timing you: castle, three famous corners and the finish. Every second counts."],["Primeiro ao castelo.", "First to the castle."],["Curva", "Corner"],["Corta a meta no ponto de encontro!", "Cross the line at the meeting point!"],["A mota da tua juventude. 50cc de pura nostalgia (e barulho).", "The bike of your youth. 50cc of pure nostalgia (and noise)."],["Boxer de 1980. Nunca avaria, só faz pausas para café.", "A 1980 boxer. Never breaks down, just takes coffee breaks."],["Scooter clássica italiana. Vem com cesto para as natas.", "Classic Italian scooter. Comes with a basket for the tarts."],["Feita para a Ilha de Man: curvas, saltos e coragem.", "Built for the Isle of Man: corners, jumps and courage."],["Ilha de Man","Isle of Man"],["Lisboa","Lisbon"],["Edição especial do clube. A 125 mais rápida que existe, com néon por baixo.","Club special edition. The fastest 125 in existence, with neon underneath."],["Verde e vermelha, feita para o RC. Não precisa de carta.","Green and red, made for the RC. No licence needed."],["Aventureira imparável: não abranda na relva nem na floresta.","Unstoppable adventure bike: doesn't slow down on grass or in the forest."],["A mais rápida do jogo. Silenciosa como um fantasma… só que não.","The fastest in the game. Silent as a ghost… not really."],["Prémio diário","Daily reward"],["Volta todos os dias: o 7.º dia dá 💎10!","Come back every day: day 7 gives 💎10!"],["Recolher","Collect"],["Sorte","Luck"],["💎 Diamantes","💎 Diamonds"],["Sem anúncios","No ads"],["Grupo","Group"],["Clube","Club"],["História","Story"],["Rivais","Rivals"],["Viajar","Travel"],["Como jogar","How to play"],["Motas · Missões · Malta","Bikes · Missions · Mates"],["Faz missões, ganha uns trocos, humilha os rivais (com respeito), melhora a tua mota na Garagem do Tiago e transforma o RC no maior clube do mundo. O Marco Martins conta contigo. E com as bifanas.","Do missions, earn some cash, humble the rivals (respectfully), upgrade your bike at Tiago's Garage and turn the RC into the biggest club in the world. Marco Martins is counting on you. And on the sandwiches."],["atropelar peões tira respeito. E a tua avó também não ia gostar.","hitting pedestrians costs respect. Your gran wouldn't approve either."],["se te apanham a fazer asneiras, vêm atrás de ti. Foge pelos parques e calçadas (os carros deles não cabem), pinta a mota na Garagem do Tiago (£100) ou esconde-te no meio da malta no ponto de encontro. Dois toques fortes e o carro da polícia vai para a oficina.","if they catch you misbehaving, they come after you. Escape through parks and plazas (their cars don't fit), respray your bike at Tiago's Garage (£100) or hide among the crew at the meeting point. Two hard hits and the police car goes to the workshop."],["Conduz pela esquerda (sim, isto é Inglaterra). Abastece nos postos, que a mota não anda a café. Há 20 crachás escondidos pela cidade.","Drive on the left (yes, this is England). Fill up at petrol stations, the bike doesn't run on coffee. There are 20 badges hidden around town."],["O teu nome","Your name"],["Como te chamas no grupo do RC Riding Club?","What's your name in the RC Riding Club group?"],["Começar","Start"],["Ex.: Ruben","E.g. Ruben"],["Escolhe missões no telemóvel, desafia rivais, ganha libras, melhora a tua 125 na Garagem do Tiago e não percas o respeito da malta.","Pick missions on your phone, challenge rivals, earn pounds, upgrade your 125 at Tiago's Garage and don't lose the crew's respect."],["Pista de piões","Donut pad"],["Cavalinho","Wheelie"],["Desististe.","You gave up."],["Controlos: setas","Controls: arrows"],["Sensibilidade a virar","Steering sensitivity"],["Controlos: joystick","Controls: joystick"],["Som:","Sound:"],
 ["Continuar","Continue"],["Novo jogo","New game"],["Apagar","Delete"],["Confirmar","Confirm"],["Vazio","Empty"],["Pausa","Pause"],["Fechar","Close"],["Cancelar","Cancel"],
 ["Desbloquear","Unlock"],["Compra","Purchase"],["Dinheiro:","Money:"],["Anúncio com recompensa","Rewarded ad"],["Intervalo publicitário","Ad break"],["Anúncio","Ad"],
 ["Motas","Bikes"],["Melhorias","Upgrades"],["Pintura","Paint"],["Oficina","Workshop"],["Loja RC","RC Shop"],["Merch","Merch"],
@@ -826,10 +827,11 @@ function bikeSpr(body,helmet,pass,jacket='#2f7a2a',st='naked'){const W=st=='crui
   if(pass){px(x,'#151515',rx-4,2,4,8);px(x,sh(pass,-40),rx-4,3,4,6);px(x,pass,rx-3,3,3,6);px(x,sh(pass,60),rx-3,4,1,2)}
   const hx=rx+(st=='sport'?2:1);px(x,sh(helmet,-50),hx,3,5,6);px(x,helmet,hx+1,3,4,6);px(x,helmet,hx,4,5,4);px(x,sh(helmet,70),hx+1,4,2,1);px(x,'#ffd02a',hx,6,4,1);px(x,'#0d0d10',hx+4,4,1,4);
 })}
-const CARDIM={hatch:[20,11],saloon:[24,11],cab:[22,11],van:[26,13],bus:[50,15],police:[24,11],amb:[26,13],lorry:[46,15]};
+const CARDIM={fire:[30,13],hatch:[20,11],saloon:[24,11],cab:[22,11],van:[26,13],bus:[50,15],police:[24,11],amb:[26,13],lorry:[46,15]};
 function carSpr(type,col){const[w,h]=CARDIM[type];return mk(w,h,x=>{
   const dk=sh(col,-60),lt=sh(col,35);
   px(x,dk,1,0,w-2,h);px(x,dk,0,1,w,h-2);px(x,col,1,1,w-2,h-2);px(x,lt,2,1,w-4,1);px(x,sh(col,-25),2,h-2,w-4,1);
+  if(type=='fire'){px(x,'#111',0,0,w,h);px(x,'#c8241a',1,1,w-2,h-2);px(x,'#e8483a',2,1,w-4,1);px(x,'#8a1a12',2,h-2,w-4,1);px(x,'#d8d8d8',3,3,w-12,h-6);for(let i=4;i<w-11;i+=3)px(x,'#9a9a9a',i,3,1,h-6);px(x,'#f2f2f2',3,(h>>1),w-12,1);px(x,'#1c2838',w-6,2,3,h-4);px(x,'#6d94b8',w-5,2,1,h-4);px(x,'#ffd02a',1,2,w-2,1);px(x,'#ffd02a',1,h-3,w-2,1);px(x,'#2a5aff',w-8,1,2,2);px(x,'#ff2a1a',w-8,h-3,2,2);return}
   if(type=='lorry'){px(x,'#111',0,0,w,h);px(x,'#9a9a96',1,1,w-15,h-2);for(let i=3;i<w-15;i+=3)px(x,'#7a7a76',i,1,1,h-2);px(x,'#b8b8b4',1,1,w-15,1);px(x,'#222',w-14,3,2,h-6);px(x,col,w-12,1,11,h-2);px(x,sh(col,40),w-11,2,6,h-4);px(x,'#1c2838',w-4,2,2,h-4);px(x,'#6d94b8',w-3,2,1,h-4);px(x,'#fff6b0',w-1,1,1,2);px(x,'#fff6b0',w-1,h-3,1,2);return}
   if(type=='bus'){px(x,sh(col,12),3,2,w-6,h-4);for(let i=6;i<w-4;i+=6)px(x,dk,i,2,1,h-4);px(x,'#d8d8d8',w-14,4,6,h-8);px(x,'#999',w-12,5,2,h-10);px(x,'#ffd02a',w-3,3,1,h-6)}
   else if(type=='van'||type=='amb'){px(x,'#1c2838',w-7,2,3,h-4);px(x,'#6d94b8',w-6,2,1,h-4);px(x,lt,3,2,w-11,h-4);px(x,sh(col,-12),3,(h>>1),w-11,1)}
@@ -1203,7 +1205,7 @@ function idleTxt(){return LL('Abre o telemóvel (📱) para escolher missões, o
 function resetWorld(){spawnTraffic();initLife();peds=[];for(let i=0;i<130;i++)peds.push(spawnPed());makePickups();hist=[];crew=[];helpEv=null;wanted=0;parts=[];P.vx=P.vy=0;P.ltx=0;P.lty=0;actKey='~';offerKey='~';$('pgWho').textContent=LL('Dica','Tip');$('pgTxt').textContent=idleTxt()}
 function makePickups(){pickups=[];if(W_.london)badgeSpots.forEach((p,i)=>{if(!save.badges.includes(i))pickups.push({...p,t:'badge',id:i})});
   for(let k=0;k<6;k++)pickups.push({...RP(),t:'wrench'});for(let k=0;k<9;k++)pickups.push({...RP(),t:'cash',v:pick([20,30,50])});
-  {const td=new Date().toISOString().slice(0,10);if(!save.gday||save.gday.d!=td)save.gday={d:td,n:0};const n=Math.min(3,8-save.gday.n);for(let k=0;k<n;k++)pickups.push({...RP(300),t:'gem'})}}
+  {const td=new Date().toISOString().slice(0,10);if(!save.gday||save.gday.d!=td)save.gday={d:td,n:0};const n=Math.min(1,2-save.gday.n);for(let k=0;k<n;k++)pickups.push({...RP(300),t:'gem'})}}
 
 // ================= missões =================
 const RP=(min=0)=>{for(let k=0;k<80;k++){const[x,y]=pick(sideT),p={x:(x+.5)*T,y:(y+.5)*T};if(hyp(p.x-P.x,p.y-P.y)>=min&&tile(x,y+1)!=5&&tile(x,y-1)!=5)return p}const[x,y]=pick(sideT);return{x:(x+.5)*T,y:(y+.5)*T}};
@@ -1288,7 +1290,7 @@ function missionUpdate(dt,spd){
 // ================= crimes e polícia =================
 function copHit(c,msg){c.dmg=(c.dmg||0)+1;c.stun=1.6;c.spd=0;sfx('crash');for(let k=0;k<8;k++)part(c.x,c.y,rnd(-70,70),rnd(-70,70),.4,k%2?'#ffd02a':'#fff',1);
   if(c.dmg>=2){c.mode='wreck';c.wt=0;bigToast('POLÍCIA FORA DE COMBATE','Aproveita e foge!');wantedCool=Math.max(wantedCool,4)}else toast(msg||'Carro da polícia atordoado!')}
-function crime(n,msg,witness){const seen=witness||V.some(c=>c.kind=='cop'&&c.mode!='wreck'&&hyp(c.x-P.x,c.y-P.y)<200);if(seen){wanted=Math.min(4,wanted+n);wantedCool=0;toast(msg+' A polícia viu!',1)}}
+function crime(n,msg,witness){if(GR)GR.coh=Math.max(0,GR.coh-6);const seen=witness||V.some(c=>c.kind=='cop'&&c.mode!='wreck'&&hyp(c.x-P.x,c.y-P.y)<200);if(seen){wanted=Math.min(4,wanted+n);wantedCool=0;toast(msg+' A polícia viu!',1)}}
 let copSpawnT=0;
 function manageCops(dt){
   copSpawnT-=dt;const want=wanted;
@@ -1306,7 +1308,7 @@ function busted(){const fine=Math.max(50,Math.floor(money*.15));money=Math.max(0
 
 // ================= colisões =================
 function onImpact(imp,v){
-  if(imp<45||hitCD>0)return;hitCD=.45;sfx('crash');shake=Math.min(6,imp/40);try{if(imp>90&&navigator.vibrate)navigator.vibrate(Math.min(120,imp/2|0))}catch(e){}for(let k=0;k<8;k++)part(P.x,P.y,rnd(-80,80),rnd(-80,80),.35,k%2?'#ffd02a':'#fff',1);
+  if(imp<45||hitCD>0)return;hitCD=.45;if(GR){GR.coh=Math.max(0,GR.coh-12);toast(LL('Batida! O grupo ficou nervoso.','Crash! The group got nervous.'),1)}sfx('crash');shake=Math.min(6,imp/40);try{if(imp>90&&navigator.vibrate)navigator.vibrate(Math.min(120,imp/2|0))}catch(e){}for(let k=0;k<8;k++)part(P.x,P.y,rnd(-80,80),rnd(-80,80),.35,k%2?'#ffd02a':'#fff',1);
   const dmg=Math.max(0,imp-70)/5*(100/ST.hpMax);P.hp-=dmg;
   if(M){if(M.cargo!=null)M.cargo=Math.max(0,M.cargo-imp/2.6);if(imp>100)M.crash++}
   if(v){if(v.target&&imp>65){v.hits++;v.stun=1.2;v.spd=Math.min(v.spd,40);toast(`Acertaste! ${v.hits}/3`)}
@@ -1369,13 +1371,13 @@ function update(dt){
     for(const p of pickups){if(p.gone)continue;if(hyp(p.x-P.x,p.y-P.y)<14){
       if(p.t=='badge'){save.badges.push(p.id);p.gone=1;money+=50;sfx('win');bigToast('CRACHÁ RC',`${save.badges.length}/20 · +£50`);if(save.badges.length==20){money+=2000;happy();bigToast('TODOS OS CRACHÁS!','+£2000');}store()}
       else if(p.t=='wrench'&&P.hp<ST.hpMax){P.hp=ST.hpMax;p.gone=1;p.back=clockR+90;sfx('pick');toast('Mota reparada!')}
-      else if(p.t=='gem'){p.gone=1;const g2=pick([1,1,2,3]);save.gday.n++;gemAdd(g2);sfx('win');bigToast(LL('DIAMANTE ENCONTRADO','DIAMOND FOUND'),`+💎${g2} · ${save.gday.n}/8 ${LL('hoje','today')}`);store()}
+      else if(p.t=='gem'){p.gone=1;const g2=1;save.gday.n++;gemAdd(g2);sfx('win');bigToast(LL('DIAMANTE ENCONTRADO','DIAMOND FOUND'),`+💎${g2} · ${save.gday.n}/8 ${LL('hoje','today')}`);store()}
       else if(p.t=='cash'){money+=p.v;p.gone=1;p.back=clockR+70;sfx('pick');toast(`+£${p.v}`)}}
       if(p.gone&&p.back&&clockR>p.back){p.gone=0;p.back=0}}
     // ajuda
     helpNext-=dt;if(!helpEv&&helpNext<=0&&!M){helpEv={...RP(250),until:clockR+70};toast('Um membro precisa de ajuda! Vê o mapa.')}
     if(helpEv){if(hyp(helpEv.x-P.x,helpEv.y-P.y)<18&&sp<50){money+=40;rep=Math.min(100,rep+3);helpEv=null;helpNext=rnd(60,100);sfx('win');bigToast('AJUDASTE A MALTA','+£40 · +3 respeito · É assim que o grupo cresce')}else if(clockR>helpEv.until){helpEv=null;helpNext=rnd(40,80)}}
-    thiefTick(dt,sp);fishCD-=dt;sportCD-=dt;
+    thiefTick(dt,sp);fishCD-=dt;sportCD-=dt;extTick(dt,sp);
     // polícia
     manageCops(dt);
     if(wanted>0){const close=V.some(c=>c.kind=='cop'&&c.mode=='chase'&&!(c.stun>0)&&hyp(c.x-P.x,c.y-P.y)<24);if(close&&sp<20)bustT+=dt;else bustT=Math.max(0,bustT-dt*2);if(bustT>2)busted()}
@@ -1452,7 +1454,7 @@ function render(){
   for(const v of V)if(vis(v.x,v.y,60)){drawSpr(v.spr,v.x,v.y,v.a);if(v.mode=='wreck'){ctx.save();ctx.translate(Math.round(v.x),Math.round(v.y));ctx.rotate(v.a);ctx.fillStyle='rgba(20,20,20,.55)';ctx.fillRect(-v.len,-v.wid,v.len*2,v.wid*2);ctx.restore();continue}if(v.type=='police'){ctx.save();ctx.translate(Math.round(v.x),Math.round(v.y));ctx.rotate(v.a);const on=v.mode=='chase'?pulse:0;ctx.fillStyle=on?'#ff3a2a':'#2a6aff';ctx.fillRect(-1,-4,3,3);ctx.fillStyle=on?'#2a6aff':'#ff3a2a';ctx.fillRect(-1,1,3,3);ctx.restore()}}
   crew.forEach((s,i)=>{const h=hist[hist.length-1-(i+1)*8];if(h){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(Math.round(h.x)-6,Math.round(h.y)-1,14,6);drawSpr(s,h.x,h.y,h.a)}});
   if(started){ctx.fillStyle='rgba(0,0,0,.32)';for(const k of skids){ctx.globalAlpha=Math.max(0,Math.min(.45,k.l/7*.45));ctx.strokeStyle='#121212';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(k.x1,k.y1);ctx.lineTo(k.x2,k.y2);ctx.stroke()}ctx.globalAlpha=1;ctx.fillStyle='rgba(0,0,0,.32)';ctx.save();ctx.translate(Math.round(P.x)+2,Math.round(P.y)+3);ctx.rotate(P.a);if(P.ride=='foot')ctx.fillRect(-4,-3,8,6);else ctx.fillRect(-P.spr.width/2,-P.spr.height/2+1,P.spr.width,P.spr.height-2);ctx.restore();drawSpr(P.spr,P.x,P.y,P.a)}
-  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/p.ml);ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}ctx.globalAlpha=1;thiefDraw();
+  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/p.ml);ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}ctx.globalAlpha=1;thiefDraw();extDraw();
   // NPCs
   ctx.font='700 8px Rubik,sans-serif';ctx.textAlign='center';
   for(const n of npcs)if(vis(n.x,n.y)){const ok=npcOK(n);if(ok){ctx.fillStyle='rgba(125,255,176,.25)';ctx.beginPath();ctx.arc(Math.round(n.x),Math.round(n.y),12,0,7);ctx.fill()}
@@ -1476,6 +1478,7 @@ function render(){
   for(const tr of trees)if(vis(tr.x,tr.y,30)){const s=TREES[tr.s];ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.arc(Math.round(tr.x)+4,Math.round(tr.y)+5,s.width/2-1,0,7);ctx.fill();ctx.drawImage(s,Math.round(tr.x-s.width/2),Math.round(tr.y-s.height/2))}
   // prédios
   for(const b of blds){const m=60+b.f*500;if(b.x+b.w>L-m&&b.x<Rr+m&&b.y+b.h>Tp-m&&b.y<B+m)drawB(b,cam.x,cam.y,night)}
+  incDrawTop();
   // noite
   if(night>.02){lc.globalCompositeOperation='source-over';lc.clearRect(0,0,VW,VH);lc.fillStyle=`rgba(6,10,32,${night})`;lc.fillRect(0,0,VW,VH);lc.globalCompositeOperation='destination-out';
     for(const lp of lamps)if(vis(lp.x,lp.y,40)){lc.globalAlpha=.9;lc.drawImage(SPR.light,Math.round(lp.x+ox-36),Math.round(lp.y+oy-36),72,72)}
@@ -1547,8 +1550,8 @@ function bigToast(a,b){$('bigT').textContent=a;$('bigS').textContent=b;$('big').
 function timers(dt){if(tT>0){tT-=dt;if(tT<=0)$('toast').classList.remove('on')}if(bT>0){bT-=dt;if(bT<=0)$('big').classList.remove('on')}}
 
 // ================= atividades =================
-function findAct(sp){if(!started||P.lock)return null;
-  if(P.ride&&P.ride!='bike'){const hz=houseAct(sp);if(hz)return hz;const r=rideAct(sp);if(r)return r;const a=findAct0(sp);return a&&P.ride=='foot'&&['npc','cafe','bet','fut','pesca','basket','tenis'].includes(a.k)?a:null}
+function findAct(sp){if(!started||P.lock)return null;{const ea=extAct(hyp(P.vx,P.vy));if(ea)return ea}
+  if(P.ride&&P.ride!='bike'){const hz=houseAct(sp);if(hz)return hz;const r=rideAct(sp);if(r)return r;const a=findAct0(sp);return a&&P.ride=='foot'&&['npc','cafe','bet','fut','pesca','basket','tenis','pet','petHome','incAjuda'].includes(a.k)?a:null}
   return findAct0(sp)||rideAct(sp)}
 function findAct0(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&hyp(p.x-P.x,p.y-P.y)<r;
   if(M){const st=M.steps[M.i];if(st.go&&st.mg&&nr(st.go,32))return null}
@@ -1564,7 +1567,7 @@ function findAct0(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&
   if(!M&&nr(places.basket,26)&&sportCD<=0)return{k:'basket',t:LL('🏀 Jogar basquetebol','🏀 Play basketball')};if(!M&&nr(places.tenis,26)&&sportCD<=0)return{k:'tenis',t:LL('🎾 Jogar ténis','🎾 Play tennis')};const LK=places.lago||places.lago2;if(!M&&LK&&nr(LK,58)&&fishCD<=0)return{k:'pesca',t:LL('🎣 Pescar no lago','🎣 Go fishing')};
   if(!M&&wanted==0&&nr(places.encontro,22))return{k:'drag',t:'Arrancada · aposta £'+Math.min(100,Math.floor(money))};
   return null}
-function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey='';if(k=='basket'){mgOpen('basket',{},r=>{sportCD=3;if(!r||r.quit&&!r.pts)return;const v=(r.pts||0)*4;money+=v;if(v)bigToast(LL('BASQUETEBOL','BASKETBALL'),LL(`${r.pts} pontos · +£${v}`,`${r.pts} points · +£${v}`));store()});return}if(k=='tenis'){mgOpen('tenis',{},r=>{sportCD=3;if(!r||r.quit)return;const v=r.win?70:10;money+=v;if(r.win)rep=Math.min(100,rep+2);bigToast(LL('TÉNIS','TENNIS'),r.win?LL(`Ganhaste ${r.me}-${r.op} · +£${v}`,`You won · +£${v}`):LL(`Perdeste · +£${v}`,`You lost · +£${v}`));store()});return}if(k=='pesca'){mgOpen('pesca',{},r=>{fishCD=60;if(!r||(!r.total&&r.quit))return;money+=r.total||0;save.fish=(save.fish||0)+(r.fish||0);if(r.total)bigToast(LL('PESCARIA','FISHING'),LL(`+£${r.total} · ${r.fish} peixe(s)`,`+£${r.total} · ${r.fish} fish`));store()});return}if(k=='entrar'){enterVeh(act.v);return}if(k=='casa'){openHome(act.h);return}if(k=='casaBuy'){buyHouse(act.h);return}if(k=='casaCarro'){toast(LL('Carros e motas roubados não podem ser guardados na garagem.','Stolen cars and bikes can’t be kept in the garage.'),1);return}if(k=='sairCarro'){leaveCar();return}if(k=='sairMota'){leaveBike();return}
+function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey='';if(k=='grupo'){grMenu();return}if(k=='pet'){petMenu(act.pet);return}if(k=='petHome'){const p=PW;PW=null;if(p){p.wx=null;p.joy=Math.min(100,(p.joy||50)+10);money+=10;toast(LL(`${p.n} ficou em casa, feliz. +£10`,`${p.n} is home and happy. +£10`))}store();return}if(k=='incAjuda'){incHelp();return}if(k=='basket'){mgOpen('basket',{},r=>{sportCD=3;if(!r||r.quit&&!r.pts)return;const v=(r.pts||0)*4;money+=v;if(v)bigToast(LL('BASQUETEBOL','BASKETBALL'),LL(`${r.pts} pontos · +£${v}`,`${r.pts} points · +£${v}`));store()});return}if(k=='tenis'){mgOpen('tenis',{},r=>{sportCD=3;if(!r||r.quit)return;const v=r.win?70:10;money+=v;if(r.win)rep=Math.min(100,rep+2);bigToast(LL('TÉNIS','TENNIS'),r.win?LL(`Ganhaste ${r.me}-${r.op} · +£${v}`,`You won · +£${v}`):LL(`Perdeste · +£${v}`,`You lost · +£${v}`));store()});return}if(k=='pesca'){mgOpen('pesca',{},r=>{fishCD=60;if(!r||(!r.total&&r.quit))return;money+=r.total||0;save.fish=(save.fish||0)+(r.fish||0);if(r.total)bigToast(LL('PESCARIA','FISHING'),LL(`+£${r.total} · ${r.fish} peixe(s)`,`+£${r.total} · ${r.fish} fish`));store()});return}if(k=='entrar'){enterVeh(act.v);return}if(k=='casa'){openHome(act.h);return}if(k=='casaBuy'){buyHouse(act.h);return}if(k=='casaCarro'){toast(LL('Carros e motas roubados não podem ser guardados na garagem.','Stolen cars and bikes can’t be kept in the garage.'),1);return}if(k=='sairCarro'){leaveCar();return}if(k=='sairMota'){leaveBike();return}
   if(k=='garagem')openShop();
   else if(k=='bomba')mgOpen('bomba',{},r=>{if(r.auto){const u=Math.min(ST.fuelMax-P.fuel,money/.35);P.fuel+=u;money-=u*.35;toast('Depósito cheio.');return}P.fuel=clamp(r.level/100*ST.fuelMax,0,ST.fuelMax);money=Math.max(0,money-r.cost);toast(`Pagaste £${r.cost.toFixed(2)} de gasolina.`)});
   else if(k=='cafe')mgOpen('cafe',{},r=>{if(r.quit&&!r.hits)return;cafeCD=90;const g=r.hits*15;money+=g;rep=Math.min(100,rep+r.hits);bigToast('CAFÉ SERVIDO',`+£${g} · +${r.hits} respeito`)});
@@ -1985,7 +1988,7 @@ const STORY=[
  {t:['O maior clube do mundo','The biggest club in the world'],x:['Último passo: 20 000 membros e nível 18. O RC Riding Club vai ser o maior clube de motas do mundo!','Final step: 20,000 members and level 18. RC Riding Club is going to be the biggest motorcycle club in the world!'],g:[['members',20000],['level',18]]}];
 const GN={members:['membros','members'],wins:['desafios de rivais ganhos','rival challenges won'],level:['nível','level'],towns:['cidades com missões feitas','towns with missions done'],eats:['licença RC Eats','RC Eats licence']};
 function gval(k){return k=='members'?save.members:k=='wins'?save.wins:k=='level'?level():k=='towns'?new Set(NPC_DATA.filter(n=>(save.npcDone||{})[n.n]).map(n=>n.town)).size:k=='eats'?(save.eats.lic?1:0):0}
-function storyCheck(){const c=STORY[save.ch];if(!c)return;if(!c.g.every(([k,v])=>gval(k)>=v))return;const r=500*(save.ch+1);money+=r;gemAdd(20);save.ch++;happy();
+function storyCheck(){const c=STORY[save.ch];if(!c)return;if(!c.g.every(([k,v])=>gval(k)>=v))return;const r=500*(save.ch+1);money+=r;gemAdd(5);save.ch++;happy();
   setTimeout(()=>{bigToast(LL('CAPÍTULO CONCLUÍDO','CHAPTER COMPLETE'),`${LL(c.t[0],c.t[1])} · +£${r}`);sfx('win');const n=STORY[save.ch];
     setTimeout(()=>{if(n){$('pgWho').textContent='Marco Martins';$('pgTxt').textContent=LL(n.x[0],n.x[1]);bigToast(LL('NOVO CAPÍTULO','NEW CHAPTER'),LL(n.t[0],n.t[1]));const tk=()=>{if(paused||mg.on||!started)return setTimeout(tk,1500);chapterTalk()};setTimeout(tk,2500)}else bigToast(LL('O MAIOR CLUBE DO MUNDO!','THE BIGGEST CLUB IN THE WORLD!'),LL('Respeito acima de tudo. Obrigado!','Respect above all. Thank you!'))},3500)},2600)}
 
@@ -2007,7 +2010,7 @@ function rivalTick(){for(const v of V)if(v.rival)v.wait=!M&&hyp(v.x-P.x,v.y-P.y)
 
 // ---------- piões ----------
 let spinAcc=0,spinCombo=0,spinT=-9;
-function spinStep(dt,gas,steer,ca,sa){const pz=places.pioes;const inP=pz&&Math.abs(P.x-pz.x)<2*T&&Math.abs(P.y-pz.y)<2*T;
+function spinStep(dt,gas,steer,ca,sa){if(P.ride=='foot'){spinAcc=0;return}const pz=places.pioes;const inP=pz&&Math.abs(P.x-pz.x)<2*T&&Math.abs(P.y-pz.y)<2*T;
   if(inP&&gas&&Math.abs(steer)>.35&&!P.lock){const w=Math.sign(steer)*Math.min(1.6,Math.abs(steer))*4.4*dt;P.a+=w;spinAcc+=Math.abs(w);const k=Math.exp(-3*dt);P.vx*=k;P.vy*=k;
     if(Math.random()<.8)part(P.x-ca*9,P.y-sa*9,rnd(-25,25),rnd(-25,25),.9,'rgba(220,220,220,.55)',3);g.fillStyle='rgba(18,18,20,.25)';g.fillRect(Math.round(P.x-ca*8),Math.round(P.y-sa*8),2,2);
     if(spinAcc>=6.283){spinAcc-=6.283;onSpin()}}else if(!inP)spinAcc=0}
@@ -2036,11 +2039,11 @@ function quizStart(){qz={i:0,ok:0,ans:null,ord:QUIZ.map(q=>[0,1,2,3].sort(()=>Ma
 
 // ---------- vitória ----------
 function v3Win(m,pay){const lv0=level(),xp=Math.round(m.def.rp*10+m.def.pay/8),mem=Math.round(m.def.rp*(2+lv0)*(1+save.ch*.6));save.xp+=xp;save.members+=mem;save.mdone[m.def.t]=(save.mdone[m.def.t]||0)+1;
-  if(m.def.rival){save.wins++;gemAdd(1);save.rivals[m.def.rival]=(save.rivals[m.def.rival]||0)+1}
+  if(m.def.rival){save.wins++;if(Math.random()<.3)gemAdd(1);save.rivals[m.def.rival]=(save.rivals[m.def.rival]||0)+1}
   if(m.def.eats){const tip=m.def.test?0:Math.round(Math.max(0,m.t)/(m.def.time||1)*m.def.pay*.6);money+=tip;save.eats.n++;save.eats.earn=(save.eats.earn||0)+pay+tip;if(tip)setTimeout(()=>toast(LL(`Gorjeta: +£${tip}`,`Tip: +£${tip}`)),1200);
     if(m.def.test){save.eats.test++;if(save.eats.test>=3&&save.eats.quiz&&!save.eats.lic){save.eats.lic=1;setTimeout(()=>{bigToast(LL('LICENÇA RC EATS','RC EATS LICENCE'),LL('Já podes fazer entregas pagas no telemóvel','You can now do paid deliveries on your phone'));sfx('win')},3300)}}}
   setTimeout(()=>toast(LL(`+${xp} XP · +${mem} membros`,`+${xp} XP · +${mem} members`)),2200);
-  if(level()>lv0){gemAdd(5*(level()-lv0));}if(level()>lv0)setTimeout(()=>{bigToast(LL('SUBISTE DE NÍVEL','LEVEL UP'),LL(`Nível ${level()} · novas missões no telemóvel`,`Level ${level()} · new missions on your phone`));sfx('win')},4200);
+  if(level()>lv0){gemAdd(2*(level()-lv0));}if(level()>lv0)setTimeout(()=>{bigToast(LL('SUBISTE DE NÍVEL','LEVEL UP'),LL(`Nível ${level()} · novas missões no telemóvel`,`Level ${level()} · new missions on your phone`));sfx('win')},4200);
   feedWin(m);storyCheck()}
 
 // ================= v4: diálogos, grupo do Facebook, clube idle =================
@@ -2124,7 +2127,7 @@ const storeReal=()=>!!(window.CdvPurchase&&window.CdvPurchase.store);
 const storeOK=()=>!CG(); // na CrazyGames não há pagamentos reais (só na app Android)
 
 // ---------- prémios diários ----------
-const DAILY=[{m:100},{m:200},{g:5},{m:400},{g:10},{m:800},{g:30}];
+const DAILY=[{m:100},{m:200},{g:2},{m:400},{g:3},{m:800},{g:10}];
 const dayStr=t=>new Date(t).toISOString().slice(0,10);
 function dailyState(){const today=dayStr(Date.now()),yest=dayStr(Date.now()-864e5);let s=save.dStreak||0;if(save.dGot!=today&&save.dGot!=yest)s=0;return{today,claimed:save.dGot==today,idx:save.dGot==today?(s-1+7)%7:s%7,streak:s}}
 function showDaily(){if(paused||mg.on||!started||(save.tutS||0)<TUT.length||!save.intro){setTimeout(showDaily,3000);return}const st=dailyState();if(st.claimed)return;paused=true;P.vx=P.vy=0;
@@ -2183,7 +2186,7 @@ function tutTick(dt,sp){if(save.tutS==null||save.tutS>=TUT.length||!started)retu
   if(tutLA!=null&&sp>15)tutA+=Math.abs(angDiff(P.a,tutLA));tutLA=P.a;
   if(s==0)ok=sp>70;else if(s==1)ok=tutA>1.3;else if(s==2){if(sp>50)tutFast=1;ok=tutFast&&sp<8}else if(s==3)ok=tutPhone;else if(s==4)ok=!!M;
   if(s!=1&&!ok)tutA=0;
-  if(ok){save.tutS++;sfx('pick');if(save.tutS>=TUT.length){gemAdd(10);bigToast(LL('TUTORIAL CONCLUÍDO','TUTORIAL COMPLETE'),'+💎10');store();if(!save.name)setTimeout(askName,2600);else if(!save.intro){save.intro=1;setTimeout(introTalk,2600)}}else toast(LL('Boa!','Nice!'))}
+  if(ok){save.tutS++;sfx('pick');if(save.tutS>=TUT.length){gemAdd(3);bigToast(LL('TUTORIAL CONCLUÍDO','TUTORIAL COMPLETE'),'+💎10');store();if(!save.name)setTimeout(askName,2600);else if(!save.intro){save.intro=1;setTimeout(introTalk,2600)}}else toast(LL('Boa!','Nice!'))}
   {const sk=$('tutSkip');const on=save.tutS<TUT.length&&!M;if(sk.classList.contains('hide')==on)sk.classList.toggle('hide',!on)}
   if(!M&&save.tutS<TUT.length){const t=TUT[save.tutS],tx=LL(t[0],t[1]).replace('{n}',save.name||'Rider'),w='Marco Martins · '+(save.tutS+1)+'/'+TUT.length;if($('pgTxt').textContent!=tx){$('pgWho').textContent=w;$('pgTxt').textContent=tx}}}
 
@@ -2219,7 +2222,7 @@ const ACH=[
  ['tw',['Visita 5 cidades','Visit 5 towns'],()=>(save.visited||[]).length,5,10],
  ['st',['O maior clube do mundo','The biggest club in the world'],()=>save.ch,STORY.length,50]];
 let achT=0;
-function achTick(dt){achT-=dt;if(achT>0)return;achT=3;save.ach=save.ach||[];for(const a of ACH){if(save.ach.includes(a[0]))continue;if(a[2]()>=a[3]){save.ach.push(a[0]);gemAdd(a[4]);bigToast(LL('CONQUISTA','ACHIEVEMENT'),`${LL(a[1][0],a[1][1])} · +💎${a[4]}`);sfx('win');happy();store();break}}}
+function achTick(dt){achT-=dt;if(achT>0)return;achT=3;save.ach=save.ach||[];for(const a of ACH){if(save.ach.includes(a[0]))continue;if(a[2]()>=a[3]){save.ach.push(a[0]);gemAdd(Math.max(1,Math.round(a[4]/3)));bigToast(LL('CONQUISTA','ACHIEVEMENT'),`${LL(a[1][0],a[1][1])} · +💎${a[4]}`);sfx('win');happy();store();break}}}
 
 // ================= v7: futebol e casa de apostas =================
 const OPP=['Unidos do Bairro','Atlético da Bifana','Big Bikes United','Lobos da Noite FC','Os Cromados FC','Scooter Mafia FC','Sporting das Natas','Real Pastelaria','Desportivo do Tasco','Inter de Escape'];
@@ -2491,7 +2494,7 @@ function enterVeh(v){V=V.filter(q=>q!==v);
 function leaveCar(){if(P.ride!='car')return;const spr=PV.spr;V.push({kind:'parked',type:PV.type,spr,col:PV.col,len:spr.width/2-1,wid:spr.height/2-1,x:P.x,y:P.y,a:P.a,spd:0,mode:'parked'});
  P.ride='foot';ST={...BST,max:52,acc:260,brake:420,grip:16,hand:5,trail:true,fuelMul:0};P.spr=footSpr(0);PV=null;
  P.x+=Math.cos(P.a-PI/2)*16;P.y+=Math.sin(P.a-PI/2)*16;P.vx=P.vy=0;hitWorld();sfx('pick')}
-function nearVeh(){let best=null,bd=1e9;for(const v of V){if(v.mode=='wreck'||v.rival||v.kind=='bot')continue;const d=hyp(v.x-P.x,v.y-P.y);if(d<(v.len||10)+12&&d<bd){bd=d;best=v}}return best}
+function nearVeh(){let best=null,bd=1e9;for(const v of V){if(v.mode=='wreck'||v.rival||v.kind=='bot'||v.inc)continue;const d=hyp(v.x-P.x,v.y-P.y);if(d<(v.len||10)+12&&d<bd){bd=d;best=v}}return best}
 function footTick(dt,sp){if(P.ride!='foot')return;if(inp.fm>0){P.a=Math.atan2(inp.fy,inp.fx);ST.max=18+34*inp.fm}else ST.max=52;footT+=sp*dt;P.spr=footSpr(sp>4?Math.floor(footT/9)%2:0);
  // rodar mesmo parado
  const st=((keys.ArrowRight||keys.KeyD||inp.R)?1:0)-((keys.ArrowLeft||keys.KeyA||inp.L)?1:0)+(inp.jx||0);if(sp<20)P.a+=st*4.2*dt}
@@ -2511,7 +2514,7 @@ function layApply(){const c=COARSE();for(const id of LAYIDS){const el=$(id);if(!
  if($('bsV'))$('bsV').textContent=Math.round(BS*100)+'%';if($('bsR'))$('bsR').value=Math.round(BS*100)}
 function laySave(){try{localStorage.setItem('rc-lay',JSON.stringify(LAY));localStorage.setItem('rc-bs',Math.round(BS*100))}catch(_){}}
 // ícone do botão de ação
-const ACTI={garagem:'🔧',bomba:'⛽',viajar:'🛣️',fut:'⚽',bet:'🎟️',rival:'🏁',npc:'💬',pesca:'🎣',basket:'🏀',tenis:'🎾',cafe:'☕',drag:'🚦',sairCarro:'🚪',sairMota:'🚶'};
+const ACTI={garagem:'🔧',bomba:'⛽',viajar:'🛣️',fut:'⚽',bet:'🎟️',rival:'🏁',npc:'💬',grupo:'🏍️',pet:'🐾',petHome:'🏠',incAjuda:'🆘',pesca:'🎣',basket:'🏀',tenis:'🎾',cafe:'☕',drag:'🚦',sairCarro:'🚪',sairMota:'🚶'};
 function actHTML(na){let ic=ACTI[na.k]||'❗',t=na.t;const m=t.match(/^(\p{Extended_Pictographic}️?)\s*/u);if(m){ic=m[1];t=t.slice(m[0].length)}
  if(na.k=='entrar')ic=na.v&&na.v.mine?'🏍️':na.v&&na.v.kind=='cop'?'🚓':'🚗';return`<i>${ic}</i><b>${t}</b>`}
 // modo de arrastar os botões
@@ -2645,6 +2648,7 @@ function renderHome(){if(!HM)return;const h=HM.h,d=HM.d;$('homeT').textContent=L
  const B=$('homeBody');let html='';
  if(HM.tab=='deco'){const lim=FURN.filter(f=>f.s&&furnOn(f)),spec=FURN.filter(f=>f.g&&!f.s),norm=FURN.filter(f=>f.c);
   const it=f=>{const can=f.g?(save.gems||0)>=f.g:money>=f.c;return`<button class="hf" data-b="${f.id}" ${can?'':'disabled'}><canvas width="48" height="${Math.round(48*f.h/f.w)}" data-f="${f.id}"></canvas><span>${LL(f.n[0],f.n[1])}</span><em>${f.g?'💎'+f.g:'£'+f.c}</em></button>`};
+  html+=petHomeHTML(h);
   if(lim.length)html+=`<span class="grp">⏳ ${LL('Edição limitada · só este mês','Limited edition · this month only')}</span><div class="hgrid">${lim.map(it).join('')}</div>`;
   html+=`<span class="grp">💎 ${LL('Especiais','Specials')}</span><div class="hgrid">${spec.map(it).join('')}</div><span class="grp">🛋️ ${LL('Mobília','Furniture')}</span><div class="hgrid">${norm.map(it).join('')}</div>`;
   html+=`<span class="grp">🟫 ${LL('Chão','Floor')}</span><div class="hgrid">${FLOORS.map((f,k)=>`<button class="hf" data-fl="${k}" ${k==d.floor||money>=f.c?'':'disabled'}><i style="background:repeating-conic-gradient(${f.a} 0 25%,${f.b} 0 50%) 0 0/14px 14px"></i><span>${LL(f.n[0],f.n[1])}</span><em>${k==d.floor?LL('Atual','Current'):f.c?'£'+f.c:LL('Grátis','Free')}</em></button>`).join('')}</div>`}
@@ -2657,6 +2661,7 @@ function renderHome(){if(!HM)return;const h=HM.h,d=HM.d;$('homeT').textContent=L
 document.addEventListener('click',e=>{if(!HM)return;const t=e.target.closest('button');if(!t||!$('home').contains(t))return;const d=HM.d;
  if(t.dataset.t){HM.tab=t.dataset.t;HM.sel=-1;renderHome();return}
  if(t.id=='homeX'){closeHome();return}
+ if(t.dataset.pet){petAdopt(t.dataset.pet,HM.h);return}
  if(t.dataset.b){const f=FURN.find(z=>z.id==t.dataset.b),pos=placeFree(d,f);if(!pos){toast(LL('Não há espaço. Vende ou mexe noutros móveis.','No room. Sell or move other pieces.'),1);return}
   if(f.g){if(!gemPay(f.g))return}else{if(money<f.c)return;money-=f.c}d.deco.push({i:f.id,x:pos.x,y:pos.y});HM.sel=d.deco.length-1;sfx('pick');store();renderHome();return}
  if(t.dataset.fl!=null){const k=+t.dataset.fl,f=FLOORS[k];if(k!=d.floor&&money>=f.c){money-=f.c;d.floor=k;sfx('pick');store()}renderHome();return}
@@ -3190,6 +3195,114 @@ MGK.tenis={d2:1,res:160,auto:()=>({win:Math.random()<.5,me:3,op:2}),quit:s=>({wi
   // marcador
   R2c(x,'rgba(10,20,30,.8)',6,24,58,24);g2txt(x,LL('TU','YOU'),10,34,'#fff',7);g2txt(x,this.sc(s.me),48,34,'#ffd02a',7);g2txt(x,LL('ADV','OPP'),10,45,'#fff',7);g2txt(x,this.sc(s.op),48,45,'#ffd02a',7)}};
 
+const vv=(x,y,m=0)=>Math.abs(x-P.x)<520+m&&Math.abs(y-P.y)<380+m;
+// ================= escolha genérica (passeios, animais) =================
+function pickOpen(title,msg,opts){$('pickT').textContent=title;$('pickM').textContent=msg||'';const B=$('pickB');B.innerHTML='';
+ opts.forEach(o=>{const b=document.createElement('button');b.className='go';b.type='button';b.innerHTML=o.t;if(o.off)b.disabled=true;b.onclick=()=>{pickClose();o.f&&o.f()};B.appendChild(b)});
+ $('pick').classList.add('on');paused=true;P.vx=P.vy=0}
+document.addEventListener('click',e=>{if(e.target&&e.target.id=='pickX')pickClose()});
+function pickClose(){$('pick').classList.remove('on');paused=false}
+// rasto do jogador (seguidores e animais)
+var CR=CR||[];function crPush(){const l=CR[CR.length-1];if(!l||hyp(l.x-P.x,l.y-P.y)>2){CR.push({x:P.x,y:P.y,a:P.a});if(CR.length>900)CR.splice(0,CR.length-900)}}
+function crAt(dist){let acc=0;for(let i=CR.length-1;i>0;i--){const a=CR[i],b=CR[i-1],d=hyp(a.x-b.x,a.y-b.y);if(acc+d>=dist){const t=(dist-acc)/d;return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a}}acc+=d}const o=CR[0]||P;return{x:o.x,y:o.y,a:o.a||0}}
+// ================= passeios de grupo =================
+const GRT=[{n:['Volta ao bairro','Neighbourhood loop'],r:10,m:3,d:90,p:80,rp:2},{n:['Passeio pela cidade','City ride'],r:25,m:5,d:150,p:170,rp:4},{n:['Passeio noturno','Night ride'],r:45,m:8,d:210,p:300,rp:6},{n:['Grande Passeio RC','Grand RC Ride'],r:70,m:12,d:300,p:550,rp:10}];
+let GR=null,grCD=0;
+function grMenu(){pickOpen(LL('🏍️ Passeio de grupo','🏍️ Group ride'),LL(`Lideras o caminho e o clube segue-te. Mais respeito desbloqueia passeios maiores. (Respeito: ${Math.floor(rep)})`,`You lead, the club follows. More respect unlocks bigger rides. (Respect: ${Math.floor(rep)})`),
+  GRT.map((g,i)=>({t:rep>=g.r?`${LL(g.n[0],g.n[1])} · ${g.m} ${LL('membros','riders')} · ${Math.round(g.d/60*10)/10} min · £${g.p}`:`🔒 ${LL(g.n[0],g.n[1])} · ${LL('respeito','respect')} ${g.r}`,off:rep<g.r,f:()=>grStart(i)})))}
+function grStart(i){const g=GRT[i];CR.length=0;for(let k=60;k>0;k--)CR.push({x:P.x-Math.cos(P.a)*k*3,y:P.y-Math.sin(P.a)*k*3,a:P.a});
+ const cols=['#c8372d','#2f5fa8','#e0b028','#1a1a1a','#3b8a5a','#8a3fa0','#d06a2a','#d8d8d8'],hel=['#111','#f2f2f2','#c8241a','#ffd02a','#2a6ad0'];
+ GR={g,i,t:g.d,coh:100,dist:0,town:W_.id,idle:0,m:[...Array(g.m)].map((_,k)=>({spr:bikeSpr(cols[k%cols.length],hel[(k*3)%hel.length],null,save.jacket||'#2f7a2a','naked'),x:P.x,y:P.y,a:P.a,off:(k%2?5:-5)}))};
+ bigToast(LL('PASSEIO EM GRUPO!','GROUP RIDE!'),LL(`${g.m} membros atrás de ti · mantém o grupo junto`,`${g.m} riders behind you · keep the group together`));sfx('win');grBan()}
+function grBan(){let b=$('grBan');if(!b){b=document.createElement('div');b.id='grBan';b.style.cssText='position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;background:rgba(10,14,22,.82);color:#fff;font:700 14px Rubik,sans-serif;padding:6px 14px;border:2px solid #ffd02a;pointer-events:none;white-space:nowrap';document.body.appendChild(b)}
+ if(!GR){b.style.display='none';return}b.style.display='block';const t=Math.max(0,Math.ceil(GR.t)),c=Math.round(GR.coh);b.innerHTML=`🏍️ ${LL(GR.g.n[0],GR.g.n[1])} · ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${LL('grupo','group')} <span style="color:${c>66?'#9fe39a':c>33?'#ffd02a':'#ff7a66'}">${c}%</span>`}
+function grEnd(ok,why){const g=GR.g;if(ok){const df=Math.min(1,GR.dist/(g.d*30)),f=GR.coh/100*(.4+.6*df),pay=Math.round(g.p*f),rp=Math.max(1,Math.round(g.rp*f));money+=pay;rep=Math.min(100,rep+rp);save.rides=(save.rides||0)+1;
+  bigToast(LL('PASSEIO CONCLUÍDO','RIDE COMPLETE'),LL(`Grupo ${Math.round(GR.coh)}% · +£${pay} · +${rp} respeito`,`Group ${Math.round(GR.coh)}% · +£${pay} · +${rp} respect`));sfx('win')}
+ else{toast(why||LL('O passeio acabou.','The ride ended.'),1)}GR=null;grCD=45;grBan();store()}
+function grTick(dt,sp){grCD-=dt;if(!GR)return;if(GR.town!=W_.id||P.ride!='bike'){grEnd(false,LL('Passeio cancelado: deixaste a mota.','Ride cancelled: you left your bike.'));return}
+ GR.t-=dt;GR.dist+=sp*dt;if(sp<6)GR.idle+=dt;else GR.idle=0;if(GR.idle>15)GR.coh-=dt*2;if(sp>ST.max*.93)GR.coh-=dt*3;if(wanted>0)GR.coh-=dt*6;
+ GR.m.forEach((m,k)=>{const q=crAt(18+k*17),nx=q.x+Math.cos(q.a+PI/2)*m.off,ny=q.y+Math.sin(q.a+PI/2)*m.off;m.a=q.a;m.x+=(nx-m.x)*Math.min(1,dt*10);m.y+=(ny-m.y)*Math.min(1,dt*10)});
+ if(GR.coh<=0){grEnd(false,LL('O grupo dispersou-se… passeio falhado.','The group scattered… ride failed.'));return}
+ if(GR.t<=0){grEnd(true);return}if((clockR*4|0)%2==0)grBan()}
+// ================= incidentes: acidentes e incêndios =================
+let INC=null,incT=80;
+function incClear(){if(INC){V=V.filter(v=>!v.inc)}INC=null}
+function incSpawn(){if(Math.random()<.55){const s=laneSpawn(230,430);if(!s)return;const mkw=(dx,dy,da)=>{const t=pick(['hatch','saloon','van','cab']),c=mkVeh('car',t,t=='cab'?'#1e1e22':pick(CARCOLS));Object.assign(c,{x:s.x+dx,y:s.y+dy,a:s.a+da,spd:0,mode:'wreck',wt:0,inc:1});return c};
+  const ca=Math.cos(s.a),sa=Math.sin(s.a),c1=mkw(0,0,.4),c2=mkw(ca*22+sa*4,sa*22-ca*4,-1.1);V.push(c1,c2);INC={k:'acid',x:s.x+ca*11,y:s.y+sa*11,a:s.a,t:0,help:0,town:W_.id};
+  for(let k=0;k<14;k++)deco.push&&0}
+ else{const c=blds.filter(b=>!b.label&&!b.k&&b.w>=2*T&&b.h>=2*T&&!HOUSES.some(h=>h.b===b)&&(d=>d>220&&d<460)(hyp(b.x+b.w/2-P.x,b.y+b.h/2-P.y)));if(!c.length)return;const b=pick(c);
+  INC={k:'fogo',b,x:b.x+b.w/2,y:b.y+b.h/2,t:0,int:1,help:0,town:W_.id}}}
+function incTruck(){if(!INC||INC.truck)return;let best=null,bd=1e9;for(const[x,y]of sideT){const wx=(x+.5)*T,wy=(y+.5)*T,d=hyp(wx-INC.x,wy-INC.y);if(d<bd){bd=d;best={x:wx,y:wy}}}if(!best)return;
+ const v=mkVeh('parked','fire','#c8241a');Object.assign(v,{x:best.x,y:best.y,a:Math.atan2(INC.y-best.y,INC.x-best.x)+PI/2,spd:0,mode:'scene',inc:1});V.push(v);INC.truck=v;
+ INC.ff=[0,1].map(k=>({x:best.x+Math.cos(v.a)*(k?14:-14),y:best.y+Math.sin(v.a)*(k?14:-14)}));if(hyp(P.x-INC.x,P.y-INC.y)<400)toast(LL('🚒 Os bombeiros chegaram!','🚒 The firefighters have arrived!'))}
+function incEmerg(){if(!INC||INC.emerg)return;INC.emerg=1;const s=INC,ca=Math.cos(s.a),sa=Math.sin(s.a);for(const[t,c,o]of[['amb','#f2f2f2',-30],['police','#f2f2f2',40]]){const v=mkVeh('parked',t,c);Object.assign(v,{x:s.x+ca*o-sa*8,y:s.y+sa*o+ca*8,a:s.a,spd:0,mode:'scene',inc:1});V.push(v)}}
+function incTick(dt){if(INC&&INC.town!=W_.id)incClear();
+ if(!INC){incT-=dt;if(incT<=0&&!M&&!GR&&started){incSpawn();incT=100+Math.random()*80}return}
+ INC.t+=dt;const far=hyp(P.x-INC.x,P.y-INC.y)>480;
+ if(INC.k=='acid'){if(Math.random()<.5)for(const v of V)if(v.inc&&v.mode=='wreck')part(v.x+rnd(-5,5),v.y+rnd(-4,4),rnd(-8,8),rnd(-28,-12),1.4,'rgba(70,70,70,.55)',3);if(INC.t>10)incEmerg();if(INC.t>90&&far)incClear()}
+ else{if(INC.t>14)incTruck();if(INC.truck)INC.int=Math.max(0,INC.int-dt/40);if(INC.int>0&&Math.random()<.9)part(INC.x+rnd(-10,10),INC.y+rnd(-10,10),rnd(-10,10),rnd(-40,-20),2,INC.int>.3?'rgba(40,40,40,.55)':'rgba(140,140,140,.45)',4);
+  if(INC.int<=0&&INC.t>40&&far)incClear()}}
+function incAct(){if(!INC||INC.help)return null;const d=hyp(P.x-INC.x,P.y-INC.y);if(d>(INC.k=='fogo'?Math.max(INC.b.w,INC.b.h)/2+34:40))return null;
+ return INC.k=='acid'?{k:'incAjuda',t:LL('🚑 Ajudar no acidente','🚑 Help at the crash')}:{k:'incAjuda',t:INC.truck?LL('🧯 Ajudar os bombeiros','🧯 Help the firefighters'):LL('📞 Ligar aos bombeiros','📞 Call the fire brigade')}}
+function incHelp(){if(!INC)return;INC.help=1;const v=INC.k=='acid'?30:25;money+=v;rep=Math.min(100,rep+3);if(INC.k=='fogo'){incTruck();INC.int=Math.min(INC.int,.6)}else incEmerg();sfx('win');
+ bigToast(LL('BOM CIDADÃO','GOOD CITIZEN'),LL(`+3 respeito · +£${v}`,`+3 respect · +£${v}`));store()}
+function incDraw(){if(!INC)return;const bl=Math.floor(clockR*6)%2;
+ for(const v of V)if(v.inc&&v.mode=='scene'&&vv(v.x,v.y,40)){ctx.save();ctx.translate(Math.round(v.x),Math.round(v.y));ctx.rotate(v.a);ctx.fillStyle=bl?'#ff2a1a':'#2a5aff';ctx.fillRect(-2,-4,3,3);ctx.fillStyle=bl?'#2a5aff':'#ff2a1a';ctx.fillRect(-2,1,3,3);ctx.restore();
+  ctx.globalAlpha=.18;ctx.fillStyle=bl?'#ff2a1a':'#2a5aff';ctx.beginPath();ctx.arc(v.x,v.y,22,0,7);ctx.fill();ctx.globalAlpha=1}
+ if(INC.k=='acid'&&vv(INC.x,INC.y,60)){for(const[dx,dy]of[[-18,-10],[20,12],[-6,16]]){ctx.fillStyle='#ff7a1a';ctx.fillRect(INC.x+dx,INC.y+dy,3,4);ctx.fillStyle='#f2f2f2';ctx.fillRect(INC.x+dx,INC.y+dy+3,3,1)}
+  for(let k=0;k<6;k++){ctx.fillStyle='rgba(180,220,255,.7)';ctx.fillRect(INC.x+Math.sin(k*2.1)*14,INC.y+Math.cos(k*1.7)*10,2,1)}}
+ if(INC.k=='fogo'&&INC.ff&&INC.int>0)for(const f of INC.ff){const s=pedSpr('#c8241a','#ffd02a','#e8b890',Math.floor(clockR*4)%2);drawSpr(s,f.x,f.y,Math.atan2(INC.y-f.y,INC.x-f.x));
+  for(let k=0;k<14;k++){const t=((clockR*2+k/14)%1),x=f.x+(INC.x-f.x)*t*.85,y=f.y+(INC.y-f.y)*t*.85-Math.sin(t*PI)*10;ctx.fillStyle='rgba(140,200,255,.85)';ctx.fillRect(Math.round(x),Math.round(y),2,2)}}}
+function incDrawTop(){if(!INC||INC.k!='fogo'||INC.int<=0||!vv(INC.x,INC.y,120))return;const b=INC.b,f=b.f,cx=cam.x,cy=cam.y,pr=(x,y)=>[x+(x-cx)*f,y+(y-cy)*f],I=INC.int;
+ for(let k=0;k<14;k++){const u=(k*.37)%1,v=(k*.61)%1,[x,y]=pr(b.x+b.w*(.15+u*.7),b.y+b.h*(.15+v*.7)),fl=Math.sin(clockR*14+k*2)*2,h=(6+((k*7)%6)+fl)*I*1.6;
+  ctx.fillStyle='rgba(255,60,10,.85)';ctx.fillRect(Math.round(x-3),Math.round(y-h),6,h);ctx.fillStyle='rgba(255,160,20,.9)';ctx.fillRect(Math.round(x-2),Math.round(y-h*.75),4,h*.75);ctx.fillStyle='rgba(255,240,120,.95)';ctx.fillRect(Math.round(x-1),Math.round(y-h*.4),2,h*.4)}
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.16*I;ctx.fillStyle='#ff7a1a';const[gx,gy]=pr(INC.x,INC.y);ctx.beginPath();ctx.arc(gx,gy,Math.max(b.w,b.h)*.45,0,7);ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+// ================= animais de estimação =================
+const PETB=[{id:'rafeiro',k:'cao',n:['Rafeiro','Mutt'],g:0,c:'#a8743a',d:'#7a5228',e:'#5a3a1a'},{id:'labrador',k:'cao',n:['Labrador','Labrador'],g:150,c:'#e8c070',d:'#c8a050',e:'#a88038'},
+ {id:'pastor',k:'cao',n:['Pastor Alemão','German Shepherd'],g:250,c:'#b8783a',d:'#2a1a10',e:'#2a1a10'},{id:'husky',k:'cao',n:['Husky','Husky'],g:350,c:'#e8eef2',d:'#5a6270',e:'#3a4250',eye:'#4ac8f0'},
+ {id:'dalmata',k:'cao',n:['Dálmata','Dalmatian'],g:250,c:'#f4f4f0',d:'#1a1a1a',e:'#1a1a1a',spots:1},{id:'bulldog',k:'cao',n:['Bulldog','Bulldog'],g:180,c:'#d8b890',d:'#f2f2f2',e:'#8a6a4a',short:1},
+ {id:'gato',k:'gato',n:['Gato comum','Tabby cat'],g:0,c:'#c88a4a',d:'#8a5a2a',e:'#8a5a2a',stripes:1},{id:'preto',k:'gato',n:['Gato preto','Black cat'],g:120,c:'#2a2a30',d:'#15151a',e:'#15151a',eye:'#e8d040'},
+ {id:'siames',k:'gato',n:['Siamês','Siamese'],g:150,c:'#f0e4cc',d:'#5a3a2a',e:'#5a3a2a',eye:'#4a9ae0'},{id:'persa',k:'gato',n:['Persa','Persian'],g:250,c:'#f4f2ee',d:'#d8d4cc',e:'#e8a0a0',fluffy:1},
+ {id:'maine',k:'gato',n:['Maine Coon','Maine Coon'],g:350,c:'#8a6a4a',d:'#4a3424',e:'#4a3424',fluffy:1,stripes:1},{id:'sphynx',k:'gato',n:['Sphynx','Sphynx'],g:200,c:'#e8c0b0',d:'#d0a090',e:'#d09080'}];
+const PETN={cao:['Rex','Bobi','Max','Tobias','Faísca','Rocky','Lua','Nala'],gato:['Mia','Pantufa','Simba','Kiko','Tareco','Luna','Oreo','Bolinha']};
+const PET_UNLOCK=15*60;let PW=null;
+const petB=p=>PETB.find(b=>b.id==p.b)||PETB[0],petHouse=p=>HOUSES.find(h=>h.id==p.home);
+function petPos(p,k){if(p.wx==null){const h=petHouse(p);if(!h)return null;const a=k*2.1;p.hx=h.x+Math.cos(a)*10;p.hy=h.y+Math.sin(a)*6;p.wx=p.hx;p.wy=p.hy;p.wa=0;p.tx=p.hx;p.ty=p.hy;p.wt=0}return p}
+function petTick(dt,sp){save.playT=(save.playT||0)+dt;if(!save.pets||!save.pets.length)return;
+ if(PW&&(P.ride!='foot'||!save.pets.includes(PW))){const p=PW;PW=null;p.wx=null;toast(LL(`🏠 ${p.n} voltou sozinho para casa.`,`🏠 ${p.n} went back home on its own.`))}
+ save.pets.forEach((p,k)=>{if(!petHouse(p)){p.wx=null;return}petPos(p,k);
+  if(PW===p){const q=crAt(14);const d=hyp(q.x-p.wx,q.y-p.wy);p.mv=d>1;if(d>1){p.wa=Math.atan2(q.y-p.wy,q.x-p.wx);p.wx+=(q.x-p.wx)*Math.min(1,dt*8);p.wy+=(q.y-p.wy)*Math.min(1,dt*8)}p.walk=(p.walk||0)+sp*dt;if(p.walk>400){p.walk=0;p.joy=Math.min(100,(p.joy||50)+5)}}
+  else{p.wt-=dt;if(p.wt<=0){p.wt=1.5+Math.random()*3;const a=Math.random()*6.28,r=Math.random()*14;p.tx=p.hx+Math.cos(a)*r;p.ty=p.hy+Math.sin(a)*r*.6}const d=hyp(p.tx-p.wx,p.ty-p.wy);p.mv=d>1;if(d>1){p.wa=Math.atan2(p.ty-p.wy,p.tx-p.wx);const s=Math.min(d,dt*(petB(p).k=='gato'?12:18));p.wx+=Math.cos(p.wa)*s;p.wy+=Math.sin(p.wa)*s}}
+  if(p.heart>0)p.heart-=dt})}
+function petAct(sp){if(sp>40||!save.pets)return null;if(PW){const h=petHouse(PW);if(h&&hyp(h.x-P.x,h.y-P.y)<26)return{k:'petHome',t:LL(`🏠 Deixar ${PW.n} em casa`,`🏠 Leave ${PW.n} at home`)};return null}
+ for(const p of save.pets)if(p.wx!=null&&hyp(p.wx-P.x,p.wy-P.y)<16)return{k:'pet',t:`${petB(p).k=='gato'?'🐱':'🐶'} ${p.n}`,pet:p};return null}
+function petMenu(p){const b=petB(p);pickOpen(`${b.k=='gato'?'🐱':'🐶'} ${p.n} · ${LL(b.n[0],b.n[1])}`,LL(`Felicidade: ${Math.round(p.joy||50)}%`,`Happiness: ${Math.round(p.joy||50)}%`),[
+  {t:LL('❤️ Fazer uma festa','❤️ Give a cuddle'),f:()=>{p.joy=Math.min(100,(p.joy||50)+8);p.heart=2;sfx('pick');if(!p.lastPet||save.playT-p.lastPet>300){p.lastPet=save.playT;rep=Math.min(100,rep+1)}toast(LL(`${p.n} adorou! ❤️`,`${p.n} loved it! ❤️`));store()}},
+  {t:LL('🦮 Ir passear','🦮 Go for a walk'),f:()=>{if(P.ride!='foot'){toast(LL('Sai da mota para ir passear.','Get off your bike to go for a walk.'),1);return}CR.length=0;for(let k=10;k>0;k--)CR.push({x:p.wx,y:p.wy,a:0});PW=p;p.walk=0;toast(LL(`A passear com ${p.n}. Se entrares num veículo, volta para casa.`,`Walking ${p.n}. If you get in a vehicle, it goes home.`))}}])}
+function petDraw(){if(!save.pets)return;for(const p of save.pets){if(p.wx==null||!vv(p.wx,p.wy,30))continue;const b=petB(p),cat=b.k=='gato',L=cat?5:b.short?5:6,W=cat?2:3,ph=p.mv?Math.sin(clockR*18)*1.5:0,wag=Math.sin(clockR*(cat?3:16))*(cat?.5:.9);
+  ctx.save();ctx.translate(Math.round(p.wx),Math.round(p.wy));ctx.rotate(p.wa);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(-L,-W+1,L*2+3,W*2+1);
+  ctx.fillStyle=b.d;ctx.fillRect(-L+1,-W-1+ph,2,1);ctx.fillRect(-L+1,W+ph*-1,2,1);ctx.fillRect(L-3,-W-1-ph,2,1);ctx.fillRect(L-3,W+ph,2,1);
+  ctx.save();ctx.translate(-L,0);ctx.rotate(wag);ctx.fillStyle=b.fluffy?b.c:b.d;ctx.fillRect(-(cat?6:4),-1,cat?6:4,b.fluffy?3:2);ctx.restore();
+  ctx.fillStyle=b.c;ctx.fillRect(-L,-W,L*2,W*2);if(b.fluffy){ctx.fillRect(-L-1,-W+1,L*2+2,W*2-2)}ctx.fillStyle=b.d;if(b.id=='pastor')ctx.fillRect(-L+1,-W+1,L*2-3,W*2-2);
+  if(b.spots){ctx.fillRect(-2,-2,1,1);ctx.fillRect(1,1,1,1);ctx.fillRect(-4,1,1,1);ctx.fillRect(3,-2,1,1)}if(b.stripes){for(let k=-L+1;k<L-1;k+=2)ctx.fillRect(k,-W,1,W*2)}if(b.id=='husky'){ctx.fillRect(-L,-W,L*2-1,2)}
+  const hx=L-1;ctx.fillStyle=b.c;ctx.fillRect(hx,-(cat?2:3),cat?4:5,cat?4:6);ctx.fillStyle=b.e;if(cat){ctx.fillRect(hx,-3,2,1);ctx.fillRect(hx,2,2,1)}else{ctx.fillRect(hx,-4,3,2);ctx.fillRect(hx,2,3,2)}
+  ctx.fillStyle=b.eye||'#111';ctx.fillRect(hx+(cat?2:3),-2,1,1);ctx.fillRect(hx+(cat?2:3),1,1,1);ctx.fillStyle=cat?'#e88a9a':'#1a1a1a';ctx.fillRect(hx+(cat?3:4),-1,cat?1:2,2);
+  if(PW===p){ctx.fillStyle='#c8241a';ctx.fillRect(hx-1,-W,1,W*2)}ctx.restore();
+  if(PW===p){ctx.strokeStyle='rgba(200,40,30,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.wx,p.wy);ctx.quadraticCurveTo((p.wx+P.x)/2,(p.wy+P.y)/2+5,P.x,P.y);ctx.stroke()}
+  if(p.heart>0){ctx.fillStyle='#ff4a6a';const y=p.wy-10-(2-p.heart)*6;ctx.fillRect(p.wx-2,y,2,2);ctx.fillRect(p.wx+1,y,2,2);ctx.fillRect(p.wx-1,y+2,3,1)}
+  ctx.font='700 7px Rubik,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText(p.n,p.wx+1,p.wy-8);ctx.fillStyle='#fff';ctx.fillText(p.n,p.wx,p.wy-9);ctx.textAlign='left'}}
+function petHomeHTML(h){const ok=(save.playT||0)>=PET_UNLOCK,mine=(save.pets||[]).filter(p=>p.home==h.id);let s=`<span class="grp">🐾 ${LL('Animais de estimação','Pets')}</span>`;
+ if(mine.length)s+=`<p class="stat">${mine.map(p=>`${petB(p).k=='gato'?'🐱':'🐶'} ${p.n} (${LL(petB(p).n[0],petB(p).n[1])})`).join(' · ')} ${LL('vivem aqui. Vai ter com eles à porta de casa.','live here. Find them at your front door.')}</p>`;
+ if(!ok){const m=Math.ceil((PET_UNLOCK-(save.playT||0))/60);return s+`<p class="stat">🔒 ${LL(`Desbloqueia daqui a ${m} min de jogo.`,`Unlocks in ${m} min of play.`)}</p>`}
+ if((save.pets||[]).length>=4)return s;
+ const owned=new Set((save.pets||[]).map(p=>p.b));return s+`<div class="hgrid">${PETB.filter(b=>!owned.has(b.id)).map(b=>`<button class="hf" data-pet="${b.id}" ${b.g&&(save.gems||0)<b.g?'disabled':''}><span style="font-size:22px">${b.k=='gato'?'🐱':'🐶'}</span><span>${LL(b.n[0],b.n[1])}</span><em>${b.g?'💎'+b.g:LL('Adotar grátis','Adopt free')}</em></button>`).join('')}</div>`}
+function petAdopt(id,h){const b=PETB.find(z=>z.id==id);if(!b)return;if(b.g){if((save.gems||0)<b.g){toast(LL('Diamantes insuficientes.','Not enough diamonds.'),1);return}if(!gemPay(b.g))return}
+ save.pets=save.pets||[];const used=new Set(save.pets.map(p=>p.n)),nm=PETN[b.k].find(n=>!used.has(n))||PETN[b.k][0];save.pets.push({b:id,n:nm,home:h.id,joy:70});sfx('win');bigToast(LL('NOVO AMIGO!','NEW FRIEND!'),LL(`${nm} já vive na tua casa`,`${nm} now lives in your home`));store();renderHome()}
+// ================= ganchos =================
+function extTick(dt,sp){crPush();grTick(dt,sp);incTick(dt);petTick(dt,sp)}
+function extDraw(){incDraw();petDraw();if(GR)for(const m of GR.m)if(vv(m.x,m.y,30))drawSpr(m.spr,m.x,m.y,m.a)}
+function extAct(sp){const ia=incAct();if(ia)return ia;const pa=petAct(sp);if(pa)return pa;if(!M&&!GR&&grCD<=0&&P.ride=='bike'&&wanted==0&&places.encontro&&hyp(places.encontro.x-P.x,places.encontro.y-P.y)<30&&sp<40)return{k:'grupo',t:LL('🏍️ Passeio de grupo','🏍️ Group ride')};return null}
+
 // ================= garagem =================
 let shopTab='motas';
 function openShop(){tutShop=1;paused=true;P.vx=P.vy=0;$('shop').classList.add('on');renderShop()}
@@ -3242,7 +3355,7 @@ function vipHtml(){if(WEBG())return webVipHtml();let h=`<p class="stat">💎 ${s
   return h+`<p style="font-size:13px">${LL('Os diamantes servem para cosmética, desbloquear motas antes da carta e jogos da sorte no telemóvel.','Diamonds are for cosmetics, unlocking bikes before the licence and luck games on your phone.')}</p>`}
 // ================= menus =================
 function mapPOI(){const L=[],add=(p,ic,n,c)=>{if(p)L.push({x:p.x,y:p.y,ic,n,c})};
-  if(THIEF)L.push({x:THIEF.x,y:THIEF.y,ic:'🦹',n:LL('Carteirista','Pickpocket'),c:'#ff3a2a'});add(places.basket,'🏀',LL('Basquetebol','Basketball'),'#e0701e');add(places.tenis,'🎾',LL('Ténis','Tennis'),'#c8e040');add(places.lago||places.lago2,'🎣',LL('Lago · pesca','Lake · fishing'),'#4aa8e0');for(const h of HOUSES)add(h,'🏠',(save.homes&&save.homes[h.id])?LL('A tua casa','Your home'):LL(`${h.n[0]} à venda · £${h.p.toLocaleString('pt-PT')}`,`${h.n[1]} for sale · £${h.p.toLocaleString('pt-PT')}`),'#9fe39a');add(places.garagem,'🔧',LL('Garagem do Tiago','Tiago\'s Garage'),'#7ab8ff');add(places.cafe,'☕','Café Lusitano','#c89048');add(places.loja,'🛍️',LL('Loja RC','RC Shop'),'#ffb020');
+  if(THIEF)L.push({x:THIEF.x,y:THIEF.y,ic:'🦹',n:LL('Carteirista','Pickpocket'),c:'#ff3a2a'});if(INC)add({x:INC.x,y:INC.y},INC.k=='fogo'?'🔥':'💥',INC.k=='fogo'?LL('Incêndio','Fire'):LL('Acidente','Crash'),'#ff5a1a');add(places.basket,'🏀',LL('Basquetebol','Basketball'),'#e0701e');add(places.tenis,'🎾',LL('Ténis','Tennis'),'#c8e040');add(places.lago||places.lago2,'🎣',LL('Lago · pesca','Lake · fishing'),'#4aa8e0');for(const h of HOUSES)add(h,'🏠',(save.homes&&save.homes[h.id])?LL('A tua casa','Your home'):LL(`${h.n[0]} à venda · £${h.p.toLocaleString('pt-PT')}`,`${h.n[1]} for sale · £${h.p.toLocaleString('pt-PT')}`),'#9fe39a');add(places.garagem,'🔧',LL('Garagem do Tiago','Tiago\'s Garage'),'#7ab8ff');add(places.cafe,'☕','Café Lusitano','#c89048');add(places.loja,'🛍️',LL('Loja RC','RC Shop'),'#ffb020');
   add(places.posto,'⛽',LL('Gasolina','Petrol'),'#ff8fe0');add(places.posto2,'⛽',LL('Gasolina','Petrol'),'#ff8fe0');add(places.mercearia,'🥖',LL('Mercearia','Deli'),'#e0c080');
   add(places.esquadra,'🚓',LL('Polícia','Police'),'#5a8aff');add(places.encontro,'🏍️',LL('Ponto de encontro','Meeting point'),'#3fbf3b');add(places.pioes,'🌀',LL('Pista de piões','Donut pad'),'#ff9a2a');
   add(places.apostas,'🎰',LL('Casa de apostas','Betting shop'),'#3fdf6a');(places.estadios||[]).forEach(e=>add(e,'⚽',e.name,'#ffffff'));add(places.saida,'🛣️',LL('Autoestrada M1','M1 motorway'),'#4a8aff');
