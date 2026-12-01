@@ -176,6 +176,12 @@ body.onfoot #fjoy{display:block}body.onfoot #joy,body.onfoot #kL,body.onfoot #kR
 #layBar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(0,0,0,.85);color:#ffd02a;font:700 15px Rubik,sans-serif;border-bottom:3px solid #ffd02a}
 #layBar button{font:700 15px Rubik,sans-serif;padding:8px 14px;border:3px solid #000;background:#ffd02a;color:#111;box-shadow:3px 3px 0 #000}#layBar #layReset{background:#2a2d33;color:#fff}#layBar.hide{display:none}
 body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #act{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #phoneB{display:block!important}
+#home .panel{max-width:440px}#homeC{display:block;width:100%;image-rendering:pixelated;background:#2a1a10;margin:6px 0;cursor:pointer}
+#homeSel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:34px;font:600 13px Rubik,sans-serif;color:#ddd}#homeSel b{color:#ffd02a;margin-right:4px}
+#homeSel button{font:700 14px Rubik,sans-serif;min-width:36px;padding:5px 8px;border:2px solid #000;background:#2a2d33;color:#fff;box-shadow:2px 2px 0 #000}#homeSel button[data-m=sell]{background:#c8241a}#homeSel button[data-m=ok]{background:#3f8f3b}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.hf{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;background:#1c2025;border:2px solid #000;box-shadow:2px 2px 0 #000;color:#fff;font:600 12px Rubik,sans-serif;cursor:pointer}
+.hf:disabled{opacity:.45}.hf canvas{image-rendering:pixelated;width:48px;max-height:40px}.hf i{width:40px;height:28px;border:2px solid #000}.hf em{font-style:normal;color:#ffd02a;font-weight:700}
 </style>
 </head>
 <body>
@@ -198,6 +204,13 @@ body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed
 <canvas id="gauge" class="hide" width="72" height="66"></canvas>
 <button id="act" class="hide" type="button"></button>
 <div id="layBar" class="hide"><span>Arrasta os botões para onde quiseres</span><button id="layReset" type="button">Repor</button><button id="layOk" type="button">Concluir</button></div>
+<div class="ov" id="home"><div class="panel">
+  <h2 id="homeT">Casa</h2><p class="stat" id="homeM"></p>
+  <div class="tabs" id="homeTabs"><button class="tab on" data-t="deco" type="button">🛋️ Decorar</button><button class="tab" data-t="gar" type="button">🏍️ Garagem</button></div>
+  <canvas id="homeC" width="330" height="210"></canvas><div id="homeSel"></div>
+  <div id="homeBody" class="items"></div>
+  <button class="go" id="homeX" type="button">Sair de casa</button>
+</div></div>
 <div id="toast" class="ts"></div>
 <div id="big" class="ts"><div id="bigT"></div><div id="bigS"></div></div>
 <div class="pad l hide" id="padL">
@@ -219,7 +232,7 @@ body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed
   <p class="lead">Faz missões, ganha uns trocos, humilha os rivais (com respeito), melhora a tua mota na Garagem do Tiago e transforma o RC no maior clube do mundo. O Marco Martins conta contigo. E com as bifanas.</p>
   <button class="go" id="bigPlay" type="button">▶ JOGAR</button>
    <details class="how"><summary>Como jogar</summary><ul>
-    <li><b>Respeito acima de tudo:</b> atropelar peões ou passar no vermelho tira respeito. E a tua avó também não ia gostar.</li>
+    <li><b>Respeito acima de tudo:</b> atropelar peões tira respeito. E a tua avó também não ia gostar.</li>
     <li><b>Polícia:</b> se te apanham a fazer asneiras, vêm atrás de ti. Foge pelos parques e calçadas (os carros deles não cabem), pinta a mota na Garagem do Tiago (£100) ou esconde-te no meio da malta no ponto de encontro. Dois toques fortes e o carro da polícia vai para a oficina.</li>
     <li>Conduz pela esquerda (sim, isto é Inglaterra). Abastece nos postos, que a mota não anda a café. Há 20 crachás escondidos pela cidade.</li>
   </ul>
@@ -316,6 +329,7 @@ const $=id=>document.getElementById(id);const WEB0=!window.Capacitor&&!window.ti
 // ================= idiomas (inglês obrigatório na CrazyGames) =================
 let LANG='pt';
 const TR_P=[
+["Sair de casa","Leave home"],["🛋️ Decorar","🛋️ Decorate"],["🏍️ Garagem","🏍️ Garage"],
 ["Tamanho dos botões","Button size"],["Mover botões no ecrã","Move buttons on screen"],["Arrasta os botões para onde quiseres","Drag the buttons wherever you like"],["Repor","Reset"],["Concluir","Done"],
 ["Saltar tutorial ⏭","Skip tutorial ⏭"],
 // interface
@@ -330,7 +344,7 @@ const TR_P=[
 ["Versão de demonstração: na versão publicada aparece aqui um vídeo. A recompensa é dada no fim.","Demo version: the published game shows a video here. The reward is given at the end."],
 ["Escolhe o destino. A viagem gasta gasolina e o relógio anda.","Choose a destination. The trip uses fuel and time passes."],
 ["Mapa da cidade","City map"],["Gravar agora","Save now"],["Mudar de save","Switch save"],["Voltar à estrada","Back to the road"],["Ficar aqui","Stay here"],
-["Garagem do Tiago","Tiago's Garage"],["Oficina do Tiago","Tiago's Workshop"],["Som: ligado","Sound: on"],["Som: desligado","Sound: off"],["Missões","Missions"],["Casa de apostas","Betting shop"],["⚽ Jogo","⚽ Match"],["Raspadinhas","Scratch cards"],["APOSTAS","BETTING"],["ESTÁDIO","STADIUM"],["TOQUE","KICK"],["REMATAR","SHOOT"],["Política de privacidade","Privacy policy"],["Volume da música","Music volume"],["Buzinas","Horns"],["Conquistas","Achievements"],["Pastéis de Belém", "Belém custard tarts"],["O Tio Manel quer pastéis de nata acabadinhos de sair do forno para a malta de Lisboa. Quentes e inteiros!", "Tio Manel wants custard tarts fresh out of the oven for the Lisbon crew. Hot and in one piece!"],["Apanha os pastéis na pastelaria.", "Pick up the tarts at the bakery."],["Leva-os ao encontro antes que arrefeçam.", "Take them to the meet-up before they go cold."],["Corrida das sete colinas", "Seven hills race"],["O Zé do Tuk jura que o tuk-tuk dele é mais rápido do que a tua mota. Prova o contrário pelas ruas de Lisboa.", "Zé do Tuk swears his tuk-tuk is faster than your bike. Prove him wrong through the streets of Lisbon."],["Francesinha a escaldar", "Scalding francesinha"],["A Dona Rosa fez uma francesinha para o presidente. O molho está a ferver: cuidado nas curvas!", "Dona Rosa made a francesinha for the president. The sauce is boiling: careful on the corners!"],["Apanha a francesinha no café.", "Pick up the francesinha at the café."],["Entrega-a sem entornar o molho.", "Deliver it without spilling the sauce."],["Arrancada na Ribeira", "Drag race at the Ribeira"],["O Rui das Tripas desafia-te para 400 metros junto ao Douro. Quem perder paga as tripas.", "Rui das Tripas challenges you to 400 metres by the Douro. Loser pays for the tripe."],["Vai à linha de partida junto ao rio.", "Go to the starting line by the river."],["Volta à Ilha", "Lap of the Island"],["O Kevin conhece cada curva da ilha. Corrida longa, sem rede: só os corajosos acabam.", "Kevin knows every corner of the island. Long race, no safety net: only the brave finish."],["Contrarrelógio TT", "TT time trial"],["A Moira cronometra-te: castelo, três curvas famosas e meta. Cada segundo conta.", "Moira is timing you: castle, three famous corners and the finish. Every second counts."],["Primeiro ao castelo.", "First to the castle."],["Curva", "Corner"],["Corta a meta no ponto de encontro!", "Cross the line at the meeting point!"],["A mota da tua juventude. 50cc de pura nostalgia (e barulho).", "The bike of your youth. 50cc of pure nostalgia (and noise)."],["Boxer de 1980. Nunca avaria, só faz pausas para café.", "A 1980 boxer. Never breaks down, just takes coffee breaks."],["Scooter clássica italiana. Vem com cesto para as natas.", "Classic Italian scooter. Comes with a basket for the tarts."],["Feita para a Ilha de Man: curvas, saltos e coragem.", "Built for the Isle of Man: corners, jumps and courage."],["Ilha de Man","Isle of Man"],["Lisboa","Lisbon"],["Edição especial do clube. A 125 mais rápida que existe, com néon por baixo.","Club special edition. The fastest 125 in existence, with neon underneath."],["Verde e vermelha, feita para o RC. Não precisa de carta.","Green and red, made for the RC. No licence needed."],["Aventureira imparável: não abranda na relva nem na floresta.","Unstoppable adventure bike: doesn't slow down on grass or in the forest."],["A mais rápida do jogo. Silenciosa como um fantasma… só que não.","The fastest in the game. Silent as a ghost… not really."],["Prémio diário","Daily reward"],["Volta todos os dias: o 7.º dia dá 💎30!","Come back every day: day 7 gives 💎30!"],["Recolher","Collect"],["Sorte","Luck"],["💎 Diamantes","💎 Diamonds"],["Sem anúncios","No ads"],["Grupo","Group"],["Clube","Club"],["História","Story"],["Rivais","Rivals"],["Viajar","Travel"],["Como jogar","How to play"],["Motas · Missões · Malta","Bikes · Missions · Mates"],["Faz missões, ganha uns trocos, humilha os rivais (com respeito), melhora a tua mota na Garagem do Tiago e transforma o RC no maior clube do mundo. O Marco Martins conta contigo. E com as bifanas.","Do missions, earn some cash, humble the rivals (respectfully), upgrade your bike at Tiago's Garage and turn the RC into the biggest club in the world. Marco Martins is counting on you. And on the sandwiches."],["atropelar peões ou passar no vermelho tira respeito. E a tua avó também não ia gostar.","hitting pedestrians or running red lights costs respect. Your gran wouldn't approve either."],["se te apanham a fazer asneiras, vêm atrás de ti. Foge pelos parques e calçadas (os carros deles não cabem), pinta a mota na Garagem do Tiago (£100) ou esconde-te no meio da malta no ponto de encontro. Dois toques fortes e o carro da polícia vai para a oficina.","if they catch you misbehaving, they come after you. Escape through parks and plazas (their cars don't fit), respray your bike at Tiago's Garage (£100) or hide among the crew at the meeting point. Two hard hits and the police car goes to the workshop."],["Conduz pela esquerda (sim, isto é Inglaterra). Abastece nos postos, que a mota não anda a café. Há 20 crachás escondidos pela cidade.","Drive on the left (yes, this is England). Fill up at petrol stations, the bike doesn't run on coffee. There are 20 badges hidden around town."],["O teu nome","Your name"],["Como te chamas no grupo do RC Riding Club?","What's your name in the RC Riding Club group?"],["Começar","Start"],["Ex.: Ruben","E.g. Ruben"],["Escolhe missões no telemóvel, desafia rivais, ganha libras, melhora a tua 125 na Garagem do Tiago e não percas o respeito da malta.","Pick missions on your phone, challenge rivals, earn pounds, upgrade your 125 at Tiago's Garage and don't lose the crew's respect."],["Pista de piões","Donut pad"],["Cavalinho","Wheelie"],["Desististe.","You gave up."],["Controlos: setas","Controls: arrows"],["Sensibilidade a virar","Steering sensitivity"],["Controlos: joystick","Controls: joystick"],["Som:","Sound:"],
+["Garagem do Tiago","Tiago's Garage"],["Oficina do Tiago","Tiago's Workshop"],["Som: ligado","Sound: on"],["Som: desligado","Sound: off"],["Missões","Missions"],["Casa de apostas","Betting shop"],["⚽ Jogo","⚽ Match"],["Raspadinhas","Scratch cards"],["APOSTAS","BETTING"],["ESTÁDIO","STADIUM"],["TOQUE","KICK"],["REMATAR","SHOOT"],["Política de privacidade","Privacy policy"],["Volume da música","Music volume"],["Buzinas","Horns"],["Conquistas","Achievements"],["Pastéis de Belém", "Belém custard tarts"],["O Tio Manel quer pastéis de nata acabadinhos de sair do forno para a malta de Lisboa. Quentes e inteiros!", "Tio Manel wants custard tarts fresh out of the oven for the Lisbon crew. Hot and in one piece!"],["Apanha os pastéis na pastelaria.", "Pick up the tarts at the bakery."],["Leva-os ao encontro antes que arrefeçam.", "Take them to the meet-up before they go cold."],["Corrida das sete colinas", "Seven hills race"],["O Zé do Tuk jura que o tuk-tuk dele é mais rápido do que a tua mota. Prova o contrário pelas ruas de Lisboa.", "Zé do Tuk swears his tuk-tuk is faster than your bike. Prove him wrong through the streets of Lisbon."],["Francesinha a escaldar", "Scalding francesinha"],["A Dona Rosa fez uma francesinha para o presidente. O molho está a ferver: cuidado nas curvas!", "Dona Rosa made a francesinha for the president. The sauce is boiling: careful on the corners!"],["Apanha a francesinha no café.", "Pick up the francesinha at the café."],["Entrega-a sem entornar o molho.", "Deliver it without spilling the sauce."],["Arrancada na Ribeira", "Drag race at the Ribeira"],["O Rui das Tripas desafia-te para 400 metros junto ao Douro. Quem perder paga as tripas.", "Rui das Tripas challenges you to 400 metres by the Douro. Loser pays for the tripe."],["Vai à linha de partida junto ao rio.", "Go to the starting line by the river."],["Volta à Ilha", "Lap of the Island"],["O Kevin conhece cada curva da ilha. Corrida longa, sem rede: só os corajosos acabam.", "Kevin knows every corner of the island. Long race, no safety net: only the brave finish."],["Contrarrelógio TT", "TT time trial"],["A Moira cronometra-te: castelo, três curvas famosas e meta. Cada segundo conta.", "Moira is timing you: castle, three famous corners and the finish. Every second counts."],["Primeiro ao castelo.", "First to the castle."],["Curva", "Corner"],["Corta a meta no ponto de encontro!", "Cross the line at the meeting point!"],["A mota da tua juventude. 50cc de pura nostalgia (e barulho).", "The bike of your youth. 50cc of pure nostalgia (and noise)."],["Boxer de 1980. Nunca avaria, só faz pausas para café.", "A 1980 boxer. Never breaks down, just takes coffee breaks."],["Scooter clássica italiana. Vem com cesto para as natas.", "Classic Italian scooter. Comes with a basket for the tarts."],["Feita para a Ilha de Man: curvas, saltos e coragem.", "Built for the Isle of Man: corners, jumps and courage."],["Ilha de Man","Isle of Man"],["Lisboa","Lisbon"],["Edição especial do clube. A 125 mais rápida que existe, com néon por baixo.","Club special edition. The fastest 125 in existence, with neon underneath."],["Verde e vermelha, feita para o RC. Não precisa de carta.","Green and red, made for the RC. No licence needed."],["Aventureira imparável: não abranda na relva nem na floresta.","Unstoppable adventure bike: doesn't slow down on grass or in the forest."],["A mais rápida do jogo. Silenciosa como um fantasma… só que não.","The fastest in the game. Silent as a ghost… not really."],["Prémio diário","Daily reward"],["Volta todos os dias: o 7.º dia dá 💎30!","Come back every day: day 7 gives 💎30!"],["Recolher","Collect"],["Sorte","Luck"],["💎 Diamantes","💎 Diamonds"],["Sem anúncios","No ads"],["Grupo","Group"],["Clube","Club"],["História","Story"],["Rivais","Rivals"],["Viajar","Travel"],["Como jogar","How to play"],["Motas · Missões · Malta","Bikes · Missions · Mates"],["Faz missões, ganha uns trocos, humilha os rivais (com respeito), melhora a tua mota na Garagem do Tiago e transforma o RC no maior clube do mundo. O Marco Martins conta contigo. E com as bifanas.","Do missions, earn some cash, humble the rivals (respectfully), upgrade your bike at Tiago's Garage and turn the RC into the biggest club in the world. Marco Martins is counting on you. And on the sandwiches."],["atropelar peões tira respeito. E a tua avó também não ia gostar.","hitting pedestrians costs respect. Your gran wouldn't approve either."],["se te apanham a fazer asneiras, vêm atrás de ti. Foge pelos parques e calçadas (os carros deles não cabem), pinta a mota na Garagem do Tiago (£100) ou esconde-te no meio da malta no ponto de encontro. Dois toques fortes e o carro da polícia vai para a oficina.","if they catch you misbehaving, they come after you. Escape through parks and plazas (their cars don't fit), respray your bike at Tiago's Garage (£100) or hide among the crew at the meeting point. Two hard hits and the police car goes to the workshop."],["Conduz pela esquerda (sim, isto é Inglaterra). Abastece nos postos, que a mota não anda a café. Há 20 crachás escondidos pela cidade.","Drive on the left (yes, this is England). Fill up at petrol stations, the bike doesn't run on coffee. There are 20 badges hidden around town."],["O teu nome","Your name"],["Como te chamas no grupo do RC Riding Club?","What's your name in the RC Riding Club group?"],["Começar","Start"],["Ex.: Ruben","E.g. Ruben"],["Escolhe missões no telemóvel, desafia rivais, ganha libras, melhora a tua 125 na Garagem do Tiago e não percas o respeito da malta.","Pick missions on your phone, challenge rivals, earn pounds, upgrade your 125 at Tiago's Garage and don't lose the crew's respect."],["Pista de piões","Donut pad"],["Cavalinho","Wheelie"],["Desististe.","You gave up."],["Controlos: setas","Controls: arrows"],["Sensibilidade a virar","Steering sensitivity"],["Controlos: joystick","Controls: joystick"],["Som:","Sound:"],
 ["Continuar","Continue"],["Novo jogo","New game"],["Apagar","Delete"],["Confirmar","Confirm"],["Vazio","Empty"],["Pausa","Pause"],["Fechar","Close"],["Cancelar","Cancel"],
 ["Desbloquear","Unlock"],["Compra","Purchase"],["Dinheiro:","Money:"],["Anúncio com recompensa","Rewarded ad"],["Intervalo publicitário","Ad break"],["Anúncio","Ad"],
 ["Motas","Bikes"],["Melhorias","Upgrades"],["Pintura","Paint"],["Oficina","Workshop"],["Loja RC","RC Shop"],["Merch","Merch"],
@@ -752,7 +766,7 @@ for(const[x,y]of sideT){
 for(const b of blds){if(!b.shop)continue;for(let k=16;k<b.w;k+=40){if(tile(Math.floor((b.x+k)/T),Math.floor((b.y-6)/T))!=2)glows.push({x:b.x+k,y:b.y-7});if(tile(Math.floor((b.x+k)/T),Math.floor((b.y+b.h+6)/T))!=2)glows.push({x:b.x+k,y:b.y+b.h+7})}}
 places.saida={...bp(7,0,7,2),name:'Autoestrada M1'};
 {const q=places.saida;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(q.x-10,q.y-23,24,14);g.fillStyle='#1a4fa0';g.fillRect(q.x-12,q.y-25,24,14);g.fillStyle='#fff';g.fillRect(q.x-12,q.y-25,24,1);g.font='700 9px Rubik,sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText('M1',q.x,q.y-23);g.textAlign='left';g.fillStyle='#555';g.fillRect(q.x-1,q.y-11,2,8)}
-placeNpcs(cfg);
+placeNpcs(cfg);housesGen(cfg);
 if(fontsOK)for(const b of blds)b.img=roofImg(b);
 buildMM();W_=cfg;
 
@@ -1022,7 +1036,7 @@ function spawnPed(far){for(let k=0;k<60;k++){const[x,y]=pick(sideT),wx=(x+.5)*T,
 function pedStep(p,dt,spd){
   if(p.down>0){p.down-=dt;return}
   const vx=p.x-P.x,vy=p.y-P.y,dd=hyp(vx,vy);
-  if(dd<8&&spd>45&&started){p.down=4;P.vx*=.6;P.vy*=.6;rep-=5;toast('Respeito acima de tudo! −5 respeito',1);sfx('hit');for(let k=0;k<6;k++)part(p.x,p.y,rnd(-40,40),rnd(-40,40),.4,'#ffd02a',1);crime(1,'Atropelaste um peão.',Math.random()<.15);return}
+  if(dd<8&&spd>45&&started&&P.ride!='foot'){p.down=4;P.vx*=.6;P.vy*=.6;rep-=5;toast('Respeito acima de tudo! −5 respeito',1);sfx('hit');for(let k=0;k<6;k++)part(p.x,p.y,rnd(-40,40),rnd(-40,40),.4,'#ffd02a',1);crime(1,'Atropelaste um peão.',Math.random()<.15);return}
   let flee=(wanted>=2&&dd<110)||(hornT>0&&dd<90);
   if(dd<60&&spd>80&&p.dv<=0){p.dv=.45;const sx=-Math.sin(P.a),sy=Math.cos(P.a),sg=(vx*sx+vy*sy)>0?1:-1;p.dx=sx*sg;p.dy=sy*sg}
   if(flee&&p.dv<=0){p.dv=.6;p.dx=vx/(dd||1);p.dy=vy/(dd||1)}
@@ -1262,7 +1276,7 @@ function onImpact(imp,v){
   if(M){if(M.cargo!=null)M.cargo=Math.max(0,M.cargo-imp/2.6);if(imp>100)M.crash++}
   if(v){if(v.target&&imp>65){v.hits++;v.stun=1.2;v.spd=Math.min(v.spd,40);toast(`Acertaste! ${v.hits}/3`)}
     else if(v.kind=='cop'&&v.mode!='wreck'&&imp>80){if(wanted==0)crime(1,'Bateste num carro da polícia.',true);copHit(v)}
-    else if(imp>165){rep-=1;toast('Condução responsável! −1 respeito',1)}}
+    }
 }
 function hitWorld(){const r=6;
   for(let ty=Math.floor((P.y-r)/T);ty<=Math.floor((P.y+r)/T);ty++)for(let tx=Math.floor((P.x-r)/T);tx<=Math.floor((P.x+r)/T);tx++){
@@ -1310,7 +1324,7 @@ function update(dt){
     const l=hist[hist.length-1];if(!l||hyp(l.x-P.x,l.y-P.y)>3){hist.push({x:P.x,y:P.y,a:P.a});if(hist.length>220)hist.shift()}
     // semáforos
     const ptx=Math.floor(P.x/T),pty=Math.floor(P.y/T);
-    if(ptx!=P.ltx||pty!=P.lty){if(isInter(ptx,pty)&&!isInter(P.ltx,P.lty)&&isRoad(P.ltx,P.lty)&&sp>40&&redCD<=0&&P.ride!='foot'&&(save.tutS||0)>=TUT.length){const d=ptx!=P.ltx?(ptx>P.ltx?0:2):(pty>P.lty?1:3);if(lightState(Math.floor(ptx/8),Math.floor(pty/8),d%2)=='r'){redCD=4;rep-=1;toast('Passaste no vermelho! −1 respeito',1);crime(1,'Sinal vermelho.')}}P.ltx=ptx;P.lty=pty}
+    if(ptx!=P.ltx||pty!=P.lty){if(isInter(ptx,pty)&&!isInter(P.ltx,P.lty)&&isRoad(P.ltx,P.lty)&&sp>40&&redCD<=0&&P.ride!='foot'&&(save.tutS||0)>=TUT.length){const d=ptx!=P.ltx?(ptx>P.ltx?0:2):(pty>P.lty?1:3);if(lightState(Math.floor(ptx/8),Math.floor(pty/8),d%2)=='r'){redCD=4;crime(1,'Sinal vermelho.')}}P.ltx=ptx;P.lty=pty}
     // locais
     const gp=places.garagem;if(wanted>0&&onBike()&&hyp(gp.x-P.x,gp.y-P.y)<26&&sp<60){if(money>=100){money-=100;wanted=0;wantedCool=0;bustT=0;bigToast('PINTURA NOVA','A polícia perdeu-te o rasto · −£100');sfx('win');save.paint[save.bike]=pick(PAINTS);refreshBike()}else if(fuelMsg<0){fuelMsg=3;toast('Precisas de £100 para pintar a mota.',1)}}
     offerTick(sp);cafeCD-=dt;{const na=findAct(sp),key=na?na.k+na.t:'';if(key!=actKey){actKey=key;act=na;const bt=$('act');if(na){if(COARSE())bt.innerHTML=actHTML(na);else bt.textContent=na.t+(matchMedia('(pointer:fine)').matches?' · E':'');bt.classList.remove('hide')}else bt.classList.add('hide')}}
@@ -1498,11 +1512,12 @@ function timers(dt){if(tT>0){tT-=dt;if(tT<=0)$('toast').classList.remove('on')}i
 
 // ================= atividades =================
 function findAct(sp){if(!started||P.lock)return null;
-  if(P.ride&&P.ride!='bike'){const r=rideAct(sp);if(r)return r;const a=findAct0(sp);return a&&P.ride=='foot'&&['npc','cafe','bet','fut'].includes(a.k)?a:null}
+  if(P.ride&&P.ride!='bike'){const hz=houseAct(sp);if(hz)return hz;const r=rideAct(sp);if(r)return r;const a=findAct0(sp);return a&&P.ride=='foot'&&['npc','cafe','bet','fut'].includes(a.k)?a:null}
   return findAct0(sp)||rideAct(sp)}
 function findAct0(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&hyp(p.x-P.x,p.y-P.y)<r;
   if(M){const st=M.steps[M.i];if(st.go&&st.mg&&nr(st.go,32))return null}
   if(nr(places.garagem,18))return{k:'garagem',t:'Entrar na garagem'};
+  {const ha=houseAct(sp);if(ha)return ha}
   for(const q of['posto','posto2'])if(nr(places[q],26)&&P.fuel<ST.fuelMax-2)return{k:'bomba',t:'Abastecer'};
   if(nr(places.saida,18))return{k:'viajar',t:'Autoestrada M1 · viajar'};
   if(!M){const mi=matchInfo();if(mi&&mi.active&&!mi.played&&mi.playLeft>0&&nr(mi.st,30))return{k:'fut',t:`⚽ ${LL('Entrar em campo','Take the pitch')}: ${mi.home} vs ${mi.away}`,mi}}
@@ -1512,7 +1527,7 @@ function findAct0(sp){if(sp>40||!started||P.lock)return null;const nr=(p,r)=>p&&
   if(!M&&nr(places.cafe,18)&&cafeCD<=0)return{k:'cafe',t:'Tirar bicas'};
   if(!M&&wanted==0&&nr(places.encontro,22))return{k:'drag',t:'Arrancada · aposta £'+Math.min(100,Math.floor(money))};
   return null}
-function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey='';if(k=='entrar'){enterVeh(act.v);return}if(k=='sairCarro'){leaveCar();return}if(k=='sairMota'){leaveBike();return}
+function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey='';if(k=='entrar'){enterVeh(act.v);return}if(k=='casa'){openHome(act.h);return}if(k=='casaBuy'){buyHouse(act.h);return}if(k=='casaCarro'){toast(LL('Carros e motas roubados não podem ser guardados na garagem.','Stolen cars and bikes can’t be kept in the garage.'),1);return}if(k=='sairCarro'){leaveCar();return}if(k=='sairMota'){leaveBike();return}
   if(k=='garagem')openShop();
   else if(k=='bomba')mgOpen('bomba',{},r=>{if(r.auto){const u=Math.min(ST.fuelMax-P.fuel,money/.35);P.fuel+=u;money-=u*.35;toast('Depósito cheio.');return}P.fuel=clamp(r.level/100*ST.fuelMax,0,ST.fuelMax);money=Math.max(0,money-r.cost);toast(`Pagaste £${r.cost.toFixed(2)} de gasolina.`)});
   else if(k=='cafe')mgOpen('cafe',{},r=>{if(r.quit&&!r.hits)return;cafeCD=90;const g=r.hits*15;money+=g;rep=Math.min(100,rep+r.hits);bigToast('CAFÉ SERVIDO',`+£${g} · +${r.hits} respeito`)});
@@ -2484,6 +2499,117 @@ addEventListener('resize',layApply);layApply();
  J.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>J.addEventListener(t,up))}
 setInterval(()=>{document.body.classList.toggle('onfoot',P.ride=='foot');if(P.ride!='foot')inp.fm=0},150);
 
+// ================= casas com garagem e decoração =================
+var HOUSES=HOUSES||[];
+var HKIND=[{n:['Estúdio','Studio'],p:6000,w:7,h:5},{n:['Moradia','House'],p:18000,w:9,h:6},{n:['Penthouse','Penthouse'],p:45000,w:11,h:7}];
+function housesGen(cfg){HOUSES=[];let sd2=(cfg.seed||7)*31+17;const r=()=>(sd2=(sd2*16807)%2147483647)/2147483647;
+ const cand=blds.filter(b=>!b.k&&!b.shop&&b.style!='glass'&&b.w>=2*T&&b.h>=2*T);
+ for(let tries=0;tries<1500&&HOUSES.length<3&&cand.length;tries++){const b=cand[Math.floor(r()*cand.length)];if(b.k)continue;
+  const tx0=b.x/T,ty0=b.y/T,tw=b.w/T,th=b.h/T;let door=null;
+  for(const[x,y]of sideT){const adj=(x>=tx0&&x<tx0+tw&&(y==ty0-1||y==ty0+th))||(y>=ty0&&y<ty0+th&&(x==tx0-1||x==tx0+tw));if(adj){door={x:(x+.5)*T,y:(y+.5)*T};break}}
+  if(!door)continue;if(Object.values(places).some(p=>p&&p.x!=null&&hyp(p.x-door.x,p.y-door.y)<T*6))continue;if(HOUSES.some(h=>hyp(h.x-door.x,h.y-door.y)<T*9))continue;
+  const i=HOUSES.length;b.k='casa';HOUSES.push({id:cfg.id+'-'+i,i,b,x:door.x,y:door.y,...[{n:['Estúdio','Studio'],p:6000,w:7,h:5},{n:['Moradia','House'],p:18000,w:9,h:6},{n:['Penthouse','Penthouse'],p:45000,w:11,h:7}][i]})}
+ HOUSES.forEach(houseLabel)}
+function houseLabel(h){try{const own=save&&save.homes&&save.homes[h.id];h.b.label=own?LL('A TUA CASA','YOUR HOME'):LL('À VENDA','FOR SALE');if(typeof fontsOK!='undefined'&&fontsOK)h.b.img=roofImg(h.b)}catch(_){h.b.label='À VENDA'}}
+const myHouse=()=>HOUSES.find(h=>save.homes&&save.homes[h.id]&&hyp(h.x-P.x,h.y-P.y)<20)||null;
+function houseAct(sp){if(sp>40)return null;for(const h of HOUSES){if(hyp(h.x-P.x,h.y-P.y)>=20)continue;const own=save.homes&&save.homes[h.id];
+  if(P.ride=='car')return own?{k:'casaCarro',t:LL('🚫 Garagem: carro roubado','🚫 Garage: stolen car'),h}:null;
+  return own?{k:'casa',t:LL('🏠 Entrar em casa','🏠 Go home'),h}:{k:'casaBuy',t:LL(`🏠 Comprar ${h.n[0]} · £${h.p.toLocaleString('pt-PT')}`,`🏠 Buy ${h.n[1]} · £${h.p.toLocaleString('pt-PT')}`),h}}return null}
+// ---------- mobília ----------
+// c: custo em £ ; g: custo em diamantes ; s: estação (mês 1-12) para edição limitada
+const FURN=[
+ {id:'tapete',n:['Tapete','Rug'],w:3,h:2,c:200,floor:1},{id:'sofa',n:['Sofá','Sofa'],w:2,h:1,c:400},{id:'cama',n:['Cama','Bed'],w:2,h:2,c:600},{id:'mesa',n:['Mesa','Table'],w:2,h:1,c:250},
+ {id:'cadeira',n:['Cadeira','Chair'],w:1,h:1,c:80},{id:'tv',n:['Televisão','TV'],w:2,h:1,c:900},{id:'estante',n:['Estante','Bookcase'],w:2,h:1,c:300},{id:'planta',n:['Planta','Plant'],w:1,h:1,c:60},
+ {id:'candeeiro',n:['Candeeiro','Lamp'],w:1,h:1,c:120},{id:'frigo',n:['Frigorífico','Fridge'],w:1,h:1,c:700},{id:'fogao',n:['Fogão','Cooker'],w:1,h:1,c:500},{id:'gaming',n:['Mesa gaming','Gaming desk'],w:2,h:1,c:1500},
+ {id:'poster',n:['Poster RC','RC poster'],w:1,h:1,c:150},{id:'aquario',n:['Aquário','Aquarium'],w:2,h:1,c:1200},{id:'trofeu',n:['Troféu','Trophy'],w:1,h:1,c:2000},{id:'motaexp',n:['Mota de exposição','Display bike'],w:3,h:1,c:5000},
+ // especiais (diamantes)
+ {id:'trono',n:['Trono dourado','Golden throne'],w:1,h:1,g:60},{id:'jukebox',n:['Jukebox','Jukebox'],w:1,h:1,g:45},{id:'bilhar',n:['Mesa de bilhar','Pool table'],w:3,h:2,g:80},{id:'neon',n:['Néon RC','RC neon'],w:2,h:1,g:35},{id:'lareira',n:['Lareira','Fireplace'],w:2,h:1,g:50},
+ // edição limitada por época
+ {id:'natal',n:['Árvore de Natal','Christmas tree'],w:1,h:1,g:40,s:[12,1]},{id:'neve',n:['Boneco de neve','Snowman'],w:1,h:1,g:30,s:[12,1,2]},{id:'presentes',n:['Presentes','Presents'],w:2,h:1,g:25,s:[12]},
+ {id:'coracao',n:['Coração gigante','Giant heart'],w:1,h:1,g:30,s:[2]},{id:'cerejeira',n:['Cerejeira','Cherry tree'],w:1,h:1,g:35,s:[3,4,5]},{id:'piscina',n:['Piscina insuflável','Paddling pool'],w:2,h:2,g:45,s:[6,7,8]},
+ {id:'palmeira',n:['Palmeira','Palm tree'],w:1,h:1,g:35,s:[6,7,8]},{id:'abobora',n:['Abóbora','Pumpkin'],w:1,h:1,g:30,s:[9,10,11]}];
+const FLOORS=[{n:['Madeira','Wood'],c:0,a:'#a0703a',b:'#8a5e30'},{n:['Azulejo','Tiles'],c:300,a:'#e8e4da',b:'#2a5aa8'},{n:['Alcatifa','Carpet'],c:300,a:'#7a3a4a',b:'#6a2e3e'},{n:['Betão','Concrete'],c:300,a:'#8a8d93',b:'#7a7d83'},{n:['Xadrez','Checkered'],c:600,a:'#f2f2f2',b:'#1a1a1a'}];
+const furnOn=f=>!f.s||f.s.includes(new Date().getMonth()+1);
+function furnDraw(x,f,W,H,u){// desenho simples em pixel art, vista de cima; u = tamanho da célula
+ const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u/16),Math.round(b*u/16),Math.max(1,Math.round(w*u/16)),Math.max(1,Math.round(h*u/16)))},w=W*16,h=H*16;
+ switch(f.id){
+  case'tapete':R('#8a2a3a',1,1,w-2,h-2);R('#c8a040',3,3,w-6,h-6);R('#8a2a3a',5,5,w-10,h-10);for(let k=6;k<w-6;k+=6)R('#e8d090',k,h/2-1,3,2);break;
+  case'sofa':R('#1a1a1a',0,1,w,15);R('#2f5fa8',1,2,w-2,13);R('#244a86',1,2,w-2,4);R('#3f74c8',3,7,w/2-4,7);R('#3f74c8',w/2+1,7,w/2-4,7);break;
+  case'cama':R('#5a3a22',0,0,w,h);R('#f2f2f2',2,2,w-4,h-4);R('#c8372d',2,12,w-4,h-14);R('#e8e8e8',4,3,10,7);R('#e8e8e8',w-14,3,10,7);break;
+  case'mesa':R('#5a3a22',1,2,w-2,12);R('#8a5e30',2,3,w-4,10);R('#f2f2f2',6,6,5,4);R('#e0b028',w-12,6,5,4);break;
+  case'cadeira':R('#5a3a22',3,3,10,10);R('#8a5e30',4,4,8,8);R('#5a3a22',3,2,10,3);break;
+  case'tv':R('#1a1a1a',2,4,w-4,10);R('#2a6ad0',3,5,w-6,7);R('#7ab8ff',4,6,8,2);R('#5a3a22',0,12,w,4);break;
+  case'estante':R('#5a3a22',0,1,w,14);for(let k=2;k<w-2;k+=3)R(['#c8372d','#2f5fa8','#e0b028','#3f8f3b','#8e5cc2'][k%5],k,3,2,10);break;
+  case'planta':R('#7a4a2a',4,9,8,6);R('#2f6e2c',2,1,12,10);R('#55a94b',4,2,5,4);break;
+  case'candeeiro':R('#2a2a2a',6,6,4,4);R('#f2e0a0',3,2,10,10);R('#fff6c0',5,4,6,6);break;
+  case'frigo':R('#d8dce2',1,0,14,16);R('#b8bcc4',1,7,14,1);R('#8a8f97',12,2,1,4);break;
+  case'fogao':R('#2a2a2e',1,1,14,14);for(const[a,b]of[[3,3],[9,3],[3,9],[9,9]])R('#8a8f97',a,b,4,4);break;
+  case'gaming':R('#1a1a1a',0,3,w,11);R('#c8241a',0,13,w,2);R('#0a0a0a',w/2-8,4,16,6);R('#3fef4a',w/2-7,5,14,4);R('#e8e8e8',w/2-5,11,10,2);break;
+  case'poster':R('#f2f2f2',2,2,12,12);R('#c8241a',3,3,10,4);R('#1a1a1a',4,9,8,3);break;
+  case'aquario':R('#1a1a1a',0,2,w,12);R('#4aa8e0',1,3,w-2,10);R('#e07a2a',6,6,4,2);R('#f0c040',w-12,9,4,2);R('#3f8f3b',w/2,8,2,5);break;
+  case'trofeu':R('#5a3a22',4,11,8,4);R('#e0b028',3,2,10,8);R('#fff3a0',5,3,3,3);break;
+  case'motaexp':R('#3a3d43',0,5,w,6);R('#c8241a',8,6,w-16,4);R('#141416',2,4,8,8);R('#141416',w-10,4,8,8);R('#ffd02a',w/2-2,6,4,4);break;
+  case'trono':R('#8a5e10',1,1,14,14);R('#e0b028',2,2,12,12);R('#c8241a',4,5,8,8);R('#fff3a0',3,2,2,2);break;
+  case'jukebox':R('#8a2a3a',1,1,14,14);R('#f0c040',3,2,10,6);R('#ff5a4a',3,9,10,4);R('#7ab8ff',5,3,6,3);break;
+  case'bilhar':R('#5a3a22',0,0,w,h);R('#2f8a3a',3,3,w-6,h-6);R('#f2f2f2',10,12,3,3);R('#c8241a',w-16,10,3,3);R('#1a1a1a',w/2,14,3,3);break;
+  case'neon':R('#1a1a2a',0,3,w,10);R('#ff2a8a',3,5,w-6,2);R('#2affea',3,9,w-6,2);break;
+  case'lareira':R('#6a3a2a',0,1,w,14);R('#1a1a1a',6,5,w-12,8);R('#ff8a20',8,8,w-16,4);R('#ffd02a',10,9,w-20,2);break;
+  case'natal':R('#3a2a1a',7,12,2,4);R('#1f6a2a',2,4,12,9);R('#2f8a3a',4,1,8,6);R('#ffd02a',7,0,2,2);R('#c8241a',4,8,2,2);R('#2a6ad0',10,6,2,2);break;
+  case'neve':R('#f4f4f4',3,6,10,9);R('#ffffff',4,1,8,7);R('#f08a20',7,4,3,1);R('#c8241a',3,7,10,2);break;
+  case'presentes':R('#c8241a',2,4,10,10);R('#ffd02a',6,4,2,10);R('#2a6ad0',16,6,12,8);R('#f2f2f2',21,6,2,8);break;
+  case'coracao':R('#c8241a',2,3,5,5);R('#c8241a',9,3,5,5);R('#c8241a',3,7,10,4);R('#c8241a',6,11,4,3);R('#ff8a9a',4,4,2,2);break;
+  case'cerejeira':R('#5a3a22',7,10,2,6);R('#f0a0c0',1,1,14,10);R('#ffd0e0',4,3,5,3);break;
+  case'piscina':R('#2a6ad0',0,0,w,h);R('#f2f2f2',2,2,w-4,h-4);R('#4ac8f0',4,4,w-8,h-8);R('#aef0ff',8,8,6,3);break;
+  case'palmeira':R('#8a5a22',7,6,2,10);R('#2f8a3a',0,2,16,4);R('#3f9a3b',6,0,4,8);break;
+  case'abobora':R('#e07a20',2,4,12,11);R('#c85a10',7,4,2,11);R('#2f6e2c',7,1,2,4);R('#1a1a1a',4,8,2,2);R('#1a1a1a',10,8,2,2);break;
+  default:R('#888',1,1,w-2,h-2)}}
+// ---------- ecrã de casa ----------
+let HM=null;
+function homeData(h){save.homes=save.homes||{};return save.homes[h.id]}
+function buyHouse(h){if(money<h.p){toast(LL(`Precisas de £${h.p.toLocaleString('pt-PT')}. Faz missões e entregas!`,`You need £${h.p.toLocaleString('pt-PT')}. Do missions and deliveries!`),1);return}
+ money-=h.p;save.homes=save.homes||{};save.homes[h.id]={deco:[],floor:0,bought:Date.now()};houseLabel(h);sfx('win');happy&&happy();bigToast(LL('CASA COMPRADA!','HOUSE BOUGHT!'),LL(h.n[0]+' com garagem','with garage'));store();setTimeout(()=>openHome(h),900)}
+function openHome(h){HM={h,d:homeData(h),sel:-1,tab:'deco'};paused=true;P.vx=P.vy=0;$('home').classList.add('on');renderHome()}
+function closeHome(){$('home').classList.remove('on');paused=false;HM=null;store()}
+function fits(d,f,x,y,skip){const H=HM.h;if(x<0||y<0||x+f.w>H.w||y+f.h>H.h)return false;if(f.floor)return true;
+ for(let k=0;k<d.deco.length;k++){if(k===skip)continue;const q=d.deco[k],g=FURN.find(z=>z.id==q.i);if(!g||g.floor)continue;if(x<q.x+g.w&&x+f.w>q.x&&y<q.y+g.h&&y+f.h>q.y)return false}return true}
+function placeFree(d,f){const H=HM.h;for(let y=0;y<=H.h-f.h;y++)for(let x=0;x<=H.w-f.w;x++)if(fits(d,f,x,y))return{x,y};return null}
+function drawRoom(){const c=$('homeC'),H=HM.h,d=HM.d,u=c.width/H.w,x=c.getContext('2d');x.imageSmoothingEnabled=false;c.height=Math.round(u*H.h);
+ const F=FLOORS[d.floor||0];for(let j=0;j<H.h;j++)for(let i=0;i<H.w;i++){x.fillStyle=(i+j)%2?F.a:F.b;if(F.n[0]=='Madeira'){x.fillStyle=F.a;x.fillRect(i*u,j*u,u,u);x.fillStyle=F.b;x.fillRect(i*u,j*u+u-2,u,2);x.fillRect(i*u+((j%2)?u/2:0),j*u,2,u)}else if(F.n[0]=='Alcatifa'||F.n[0]=='Betão'){x.fillStyle=F.a;x.fillRect(i*u,j*u,u,u);x.fillStyle=F.b;x.fillRect(i*u+u/3,j*u+u/3,2,2)}else x.fillRect(i*u,j*u,u,u)}
+ x.strokeStyle='#2a1a10';x.lineWidth=4;x.strokeRect(2,2,c.width-4,c.height-4);
+ const order=d.deco.map((q,k)=>({q,k,f:FURN.find(z=>z.id==q.i)})).filter(o=>o.f).sort((a,b)=>(b.f.floor?1:0)-(a.f.floor?1:0));
+ for(const o of order){x.save();x.translate(o.q.x*u,o.q.y*u);furnDraw(x,o.f,o.f.w,o.f.h,u);x.restore();if(o.k===HM.sel){x.strokeStyle='#ffd02a';x.lineWidth=3;x.strokeRect(o.q.x*u+1,o.q.y*u+1,o.f.w*u-2,o.f.h*u-2)}}}
+function renderHome(){if(!HM)return;const h=HM.h,d=HM.d;$('homeT').textContent=LL(`${h.n[0]} · ${W_.name}`,`${h.n[1]} · ${W_.name}`);$('homeM').textContent='£'+Math.floor(money).toLocaleString('pt-PT')+'  ·  💎'+(save.gems||0);
+ [...$('homeTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t==HM.tab));
+ const sel=HM.sel>=0?d.deco[HM.sel]:null,sf=sel&&FURN.find(z=>z.id==sel.i);
+ $('homeSel').innerHTML=sel?`<b>${LL(sf.n[0],sf.n[1])}</b> <button data-m="0,-1">▲</button><button data-m="-1,0">◀</button><button data-m="1,0">▶</button><button data-m="0,1">▼</button><button data-m="sell">${LL('Vender','Sell')} ${sf.g?'':'£'+Math.floor(sf.c/2)}</button><button data-m="ok">OK</button>`:`<span>${LL('Toca num móvel para o mover ou vender.','Tap a piece to move or sell it.')}</span>`;
+ const B=$('homeBody');let html='';
+ if(HM.tab=='deco'){const lim=FURN.filter(f=>f.s&&furnOn(f)),spec=FURN.filter(f=>f.g&&!f.s),norm=FURN.filter(f=>f.c);
+  const it=f=>{const can=f.g?(save.gems||0)>=f.g:money>=f.c;return`<button class="hf" data-b="${f.id}" ${can?'':'disabled'}><canvas width="48" height="${Math.round(48*f.h/f.w)}" data-f="${f.id}"></canvas><span>${LL(f.n[0],f.n[1])}</span><em>${f.g?'💎'+f.g:'£'+f.c}</em></button>`};
+  if(lim.length)html+=`<span class="grp">⏳ ${LL('Edição limitada · só este mês','Limited edition · this month only')}</span><div class="hgrid">${lim.map(it).join('')}</div>`;
+  html+=`<span class="grp">💎 ${LL('Especiais','Specials')}</span><div class="hgrid">${spec.map(it).join('')}</div><span class="grp">🛋️ ${LL('Mobília','Furniture')}</span><div class="hgrid">${norm.map(it).join('')}</div>`;
+  html+=`<span class="grp">🟫 ${LL('Chão','Floor')}</span><div class="hgrid">${FLOORS.map((f,k)=>`<button class="hf" data-fl="${k}" ${k==d.floor||money>=f.c?'':'disabled'}><i style="background:repeating-conic-gradient(${f.a} 0 25%,${f.b} 0 50%) 0 0/14px 14px"></i><span>${LL(f.n[0],f.n[1])}</span><em>${k==d.floor?LL('Atual','Current'):f.c?'£'+f.c:LL('Grátis','Free')}</em></button>`).join('')}</div>`}
+ else{const here=onBike();html+=`<p class="stat">${LL('A garagem da tua casa: repara a mota de graça e troca de mota.','Your home garage: free repairs and swap bikes.')}</p>`;
+  if(P.ride=='car')html+=`<p style="color:#ff7a66">${LL('Carros e motas roubados não podem ser guardados na garagem.','Stolen cars and bikes can’t be kept in the garage.')}</p>`;
+  else if(!here)html+=`<p style="color:#ffd02a">${LL('Traz a tua mota para usar a garagem.','Bring your bike to use the garage.')}</p>`;
+  else{html+=`<button class="go" data-g="fix" ${P.hp>=ST.hpMax?'disabled':''}>🔧 ${LL('Reparar a mota (grátis)','Repair bike (free)')}</button>`;
+   html+=`<span class="grp">🏍️ ${LL('As tuas motas','Your bikes')}</span>`+save.owned.map(id=>{const k=BIKES.find(b=>b.id==id);return k?`<div class="it"><div><b>${k.name}</b><span>${k.cc}cc</span></div><button class="buy" data-g="bike" data-id="${id}" ${save.bike==id?'disabled':''}>${save.bike==id?LL('A usar','Riding'):LL('Usar','Ride')}</button></div>`:''}).join('')}}
+ B.innerHTML=html;B.querySelectorAll('canvas[data-f]').forEach(c=>{const f=FURN.find(z=>z.id==c.dataset.f),x=c.getContext('2d');x.imageSmoothingEnabled=false;furnDraw(x,f,f.w,f.h,48/f.w)});drawRoom()}
+document.addEventListener('click',e=>{if(!HM)return;const t=e.target.closest('button');if(!t||!$('home').contains(t))return;const d=HM.d;
+ if(t.dataset.t){HM.tab=t.dataset.t;HM.sel=-1;renderHome();return}
+ if(t.id=='homeX'){closeHome();return}
+ if(t.dataset.b){const f=FURN.find(z=>z.id==t.dataset.b),pos=placeFree(d,f);if(!pos){toast(LL('Não há espaço. Vende ou mexe noutros móveis.','No room. Sell or move other pieces.'),1);return}
+  if(f.g){if(!gemPay(f.g))return}else{if(money<f.c)return;money-=f.c}d.deco.push({i:f.id,x:pos.x,y:pos.y});HM.sel=d.deco.length-1;sfx('pick');store();renderHome();return}
+ if(t.dataset.fl!=null){const k=+t.dataset.fl,f=FLOORS[k];if(k!=d.floor&&money>=f.c){money-=f.c;d.floor=k;sfx('pick');store()}renderHome();return}
+ if(t.dataset.m){const q=d.deco[HM.sel];if(!q)return;const f=FURN.find(z=>z.id==q.i);
+  if(t.dataset.m=='ok'){HM.sel=-1}else if(t.dataset.m=='sell'){if(f.c)money+=Math.floor(f.c/2);d.deco.splice(HM.sel,1);HM.sel=-1;sfx('pick')}
+  else{const[a,b]=t.dataset.m.split(',').map(Number);if(fits(d,f,q.x+a,q.y+b,HM.sel)){q.x+=a;q.y+=b}}store();renderHome();return}
+ if(t.dataset.g=='fix'){P.hp=ST.hpMax;sfx('win');toast(LL('Mota reparada!','Bike repaired!'));renderHome();return}
+ if(t.dataset.g=='bike'){save.bike=t.dataset.id;refreshBike();P.hp=ST.hpMax;sfx('win');store();renderHome();return}});
+$('homeC').addEventListener('click',e=>{if(!HM)return;const c=$('homeC'),r=c.getBoundingClientRect(),u=r.width/HM.h.w,cx=Math.floor((e.clientX-r.left)/u),cy=Math.floor((e.clientY-r.top)/u),d=HM.d;
+ let hit=-1;for(let k=d.deco.length-1;k>=0;k--){const q=d.deco[k],f=FURN.find(z=>z.id==q.i);if(!f)continue;if(cx>=q.x&&cx<q.x+f.w&&cy>=q.y&&cy<q.y+f.h){if(hit<0||!f.floor){hit=k;if(!f.floor)break}}}
+ if(hit>=0){HM.sel=hit;renderHome();return}
+ if(HM.sel>=0){const q=d.deco[HM.sel],f=FURN.find(z=>z.id==q.i);const nx=Math.min(HM.h.w-f.w,Math.max(0,cx)),ny=Math.min(HM.h.h-f.h,Math.max(0,cy));if(fits(d,f,nx,ny,HM.sel)){q.x=nx;q.y=ny;store()}renderHome()}});
+
 // ---------- telemóvel ----------
 let phTab='mis';
 function openPhone(){if(!started||mg.on)return;tutPhone=1;paused=true;P.vx=P.vy=0;$('phone').classList.add('on');renderPhone()}
@@ -2893,7 +3019,7 @@ function vipHtml(){if(WEBG())return webVipHtml();let h=`<p class="stat">💎 ${s
   return h+`<p style="font-size:13px">${LL('Os diamantes servem para cosmética, desbloquear motas antes da carta e jogos da sorte no telemóvel.','Diamonds are for cosmetics, unlocking bikes before the licence and luck games on your phone.')}</p>`}
 // ================= menus =================
 function mapPOI(){const L=[],add=(p,ic,n,c)=>{if(p)L.push({x:p.x,y:p.y,ic,n,c})};
-  add(places.garagem,'🔧',LL('Garagem do Tiago','Tiago\'s Garage'),'#7ab8ff');add(places.cafe,'☕','Café Lusitano','#c89048');add(places.loja,'🛍️',LL('Loja RC','RC Shop'),'#ffb020');
+  for(const h of HOUSES)add(h,'🏠',(save.homes&&save.homes[h.id])?LL('A tua casa','Your home'):LL(`${h.n[0]} à venda · £${h.p.toLocaleString('pt-PT')}`,`${h.n[1]} for sale · £${h.p.toLocaleString('pt-PT')}`),'#9fe39a');add(places.garagem,'🔧',LL('Garagem do Tiago','Tiago\'s Garage'),'#7ab8ff');add(places.cafe,'☕','Café Lusitano','#c89048');add(places.loja,'🛍️',LL('Loja RC','RC Shop'),'#ffb020');
   add(places.posto,'⛽',LL('Gasolina','Petrol'),'#ff8fe0');add(places.posto2,'⛽',LL('Gasolina','Petrol'),'#ff8fe0');add(places.mercearia,'🥖',LL('Mercearia','Deli'),'#e0c080');
   add(places.esquadra,'🚓',LL('Polícia','Police'),'#5a8aff');add(places.encontro,'🏍️',LL('Ponto de encontro','Meeting point'),'#3fbf3b');add(places.pioes,'🌀',LL('Pista de piões','Donut pad'),'#ff9a2a');
   add(places.apostas,'🎰',LL('Casa de apostas','Betting shop'),'#3fdf6a');(places.estadios||[]).forEach(e=>add(e,'⚽',e.name,'#ffffff'));add(places.saida,'🛣️',LL('Autoestrada M1','M1 motorway'),'#4a8aff');
@@ -2934,7 +3060,7 @@ $('slots').addEventListener('click',e=>{const d=e.target.closest('button[data-de
   const b=e.target.closest('button[data-slot]');if(!b)return;slot=+b.dataset.slot;const had=load();begin(!had)});
 function begin(fresh){if(fresh){save=DEF();try{STORE.removeItem(KEY())}catch(e){}}
   if((save.town||'londres')!=W_.id){genWorld(TOWNS[save.town]||TOWNS.londres);spawnTraffic();initLife();peds=[];for(let i=0;i<130;i++)peds.push(spawnPed())}
-  money=save.money;rep=save.rep;P.hp=save.hp;P.fuel=save.fuel;P.pass=null;refreshBike();
+  money=save.money;rep=save.rep;HOUSES.forEach(houseLabel);P.hp=save.hp;P.fuel=save.fuel;P.pass=null;refreshBike();
   const gp=places.garagem;P.x=gp.x;P.y=gp.y-T*1.3;P.a=-PI/2;{const tx=Math.floor(P.x/T);for(let d=0;d<12;d++){const ty=Math.floor(P.y/T)-d;if(ty%8<2&&isRoad(tx,ty)&&isRoad(tx+3,ty)){const base=ty-ty%8;P.y=(base+1)*T+T*.5;P.a=0;break}}}P.vx=P.vy=0;P.ltx=Math.floor(P.x/T);P.lty=Math.floor(P.y/T);cam.x=P.x;cam.y=P.y;shopLatch=true;
   makePickups();idleOffline();if(fresh||!save.feed||!save.feed.length)addPost('Marco Martins','Bem-vindos ao grupo do RC Riding Club! Regras: respeito acima de tudo, capacete sempre e nada de spam de cripto.','Welcome to the RC Riding Club group! Rules: respect above all, helmets always and no crypto spam.',12);
   started=true;paused=false;audioInit();if(AC&&AC.state=='suspended')AC.resume();
