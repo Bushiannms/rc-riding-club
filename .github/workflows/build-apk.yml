@@ -82,7 +82,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
-          name: RC Riding Club (versão ${{ github.run_number }})
+          name: RC Luso Riders (versão ${{ github.run_number }})
           body: APK para instalar no Android. O ficheiro .aab (quando existe) é o que se envia para a Google Play Console.
           make_latest: true
           files: |
