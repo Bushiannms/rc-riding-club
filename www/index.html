@@ -175,7 +175,7 @@ body.onfoot #fjoy{display:block}body.onfoot #joy,body.onfoot #kL,body.onfoot #kR
 #act:not(:has(i)) b{font:inherit}
 #layBar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(0,0,0,.85);color:#ffd02a;font:700 15px Rubik,sans-serif;border-bottom:3px solid #ffd02a}
 #layBar button{font:700 15px Rubik,sans-serif;padding:8px 14px;border:3px solid #000;background:#ffd02a;color:#111;box-shadow:3px 3px 0 #000}#layBar #layReset{background:#2a2d33;color:#fff}#layBar.hide{display:none}
-body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #act{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #phoneB{display:block!important}
+body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #act{display:flex!important;outline:3px dashed #ffd02a;outline-offset:4px}body.layEdit #gauge,body.layEdit #pager,body.layEdit #offer,body.layEdit #futB{display:block!important}body.layEdit #gauge,body.layEdit #pager,body.layEdit #offer,body.layEdit #futB,body.layEdit #phoneB,body.layEdit #padL,body.layEdit #padR{pointer-events:auto!important;outline:3px dashed #ffd02a;outline-offset:4px;touch-action:none}body.layEdit #pager:empty,body.layEdit #offer:empty{min-height:34px;min-width:140px}body.layEdit #act,body.layEdit #act *{touch-action:none}body.layEdit #phoneB{display:block!important}
 #home .panel{max-width:440px}#homeC{display:block;width:100%;image-rendering:pixelated;background:#2a1a10;margin:6px 0;cursor:pointer}
 #homeSel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:34px;font:600 13px Rubik,sans-serif;color:#ddd}#homeSel b{color:#ffd02a;margin-right:4px}
 #homeSel button{font:700 14px Rubik,sans-serif;min-width:36px;padding:5px 8px;border:2px solid #000;background:#2a2d33;color:#fff;box-shadow:2px 2px 0 #000}#homeSel button[data-m=sell]{background:#c8241a}#homeSel button[data-m=ok]{background:#3f8f3b}
@@ -203,7 +203,7 @@ body.layEdit .pad,body.layEdit #phoneB{display:flex!important;outline:3px dashed
 <div id="pager" class="hide"><div class="pt"><span id="pgWho"></span><span id="pgTime"></span></div><div id="pgTxt"></div><div id="pgExtra"></div><button id="tutSkip" class="hide" type="button">Saltar tutorial ⏭</button></div>
 <canvas id="gauge" class="hide" width="72" height="66"></canvas>
 <button id="act" class="hide" type="button"></button>
-<div id="layBar" class="hide"><span>Arrasta os botões para onde quiseres</span><button id="layReset" type="button">Repor</button><button id="layOk" type="button">Concluir</button></div>
+<div id="layBar" class="hide"><span>Arrasta para mover · dois dedos para aumentar ou diminuir</span><button id="layReset" type="button">Repor</button><button id="layOk" type="button">Concluir</button></div>
 <div class="ov" id="home"><div class="panel">
   <h2 id="homeT">Casa</h2><p class="stat" id="homeM"></p>
   <div class="tabs" id="homeTabs"><button class="tab on" data-t="deco" type="button">🛋️ Decorar</button><button class="tab" data-t="gar" type="button">🏍️ Garagem</button></div>
@@ -331,7 +331,7 @@ const $=id=>document.getElementById(id);const WEB0=!window.Capacitor&&!window.ti
 let LANG='pt';
 const TR_P=[
 ["Sair de casa","Leave home"],["🛋️ Decorar","🛋️ Decorate"],["🏍️ Garagem","🏍️ Garage"],
-["Tamanho dos botões","Button size"],["Mover botões no ecrã","Move buttons on screen"],["Arrasta os botões para onde quiseres","Drag the buttons wherever you like"],["Repor","Reset"],["Concluir","Done"],
+["Tamanho dos botões","Button size"],["Mover botões no ecrã","Move buttons on screen"],["Arrasta para mover · dois dedos para aumentar ou diminuir","Drag to move · pinch with two fingers to resize"],["Repor","Reset"],["Concluir","Done"],
 ["Saltar tutorial ⏭","Skip tutorial ⏭"],
 // interface
 ["Cidade · 125cc · Londres","City · 125cc · London"],
@@ -1580,6 +1580,8 @@ function doAct(){if(!act||paused||!started||mg.on)return;const k=act.k;actKey=''
   else if(k=='drag'){const bet=Math.min(100,Math.floor(money));mgOpen('drag',{},r=>{if(r.quit)return;if(r.win){money+=bet;rep=Math.min(100,rep+2);happy();bigToast('ARRANCADA GANHA',`+£${bet} · +2 respeito`)}else{money-=bet;bigToast('ARRANCADA PERDIDA',`−£${bet}`)}})}
 }
 $('act').onclick=doAct;
+setInterval(()=>{if(!act||!started)return;const t=act.npc||act.pet||act.rv;let far=t&&hyp(t.x-P.x,t.y-P.y)>(act.k=='rival'?32:22);if(act.k=='npc'&&M)far=true;if(paused&&!far)return;
+ if(far){act=null;actKey='';$('act').classList.add('hide')}},200);
 
 // ================= mini-jogos 3D =================
 let TH=null,thP=null;
@@ -2510,8 +2512,9 @@ function rideToggle(){if(!started||paused||mg.on)return;const sp=hyp(P.vx,P.vy);
 // ---------- botões: tamanho, posição e joystick a pé ----------
 const COARSE=()=>matchMedia('(pointer:coarse)').matches;
 let LAY={},BS=1.2;try{LAY=JSON.parse(localStorage.getItem('rc-lay')||'{}')||{}}catch(_){}try{const v=localStorage.getItem('rc-bs');if(v)BS=+v/100}catch(_){}
-const LAYIDS=['padL','padR','act','phoneB'];
-function layApply(){const c=COARSE();for(const id of LAYIDS){const el=$(id);if(!el)continue;const[dx,dy]=LAY[id]||[0,0];el.style.translate=c?`${dx}px ${dy}px`:'';el.style.scale=c?String(BS):'';el.style.transformOrigin=id=='padR'?'right bottom':'left bottom'}
+const LAYIDS=['padL','padR','act','phoneB','gauge','offer','pager','futB'];
+const LAYO={padR:'right bottom',gauge:'right bottom',pager:'center bottom',futB:'left bottom'},LAYB={padL:1,padR:1,act:1,phoneB:1};
+function layApply(){const c=COARSE();for(const id of LAYIDS){const el=$(id);if(!el)continue;const L=LAY[id]||[0,0,1],dx=L[0]||0,dy=L[1]||0,sc=(L[2]||1)*(LAYB[id]?BS:1);el.style.translate=c?`${dx}px ${dy}px`:'';el.style.scale=c?String(sc):'';el.style.transformOrigin=LAYO[id]||'left bottom'}
  if($('bsV'))$('bsV').textContent=Math.round(BS*100)+'%';if($('bsR'))$('bsR').value=Math.round(BS*100)}
 function laySave(){try{localStorage.setItem('rc-lay',JSON.stringify(LAY));localStorage.setItem('rc-bs',Math.round(BS*100))}catch(_){}}
 // ícone do botão de ação
@@ -2521,10 +2524,18 @@ function actHTML(na){let ic=ACTI[na.k]||'❗',t=na.t;const m=t.match(/^(\p{Exten
 // modo de arrastar os botões
 let layEd=null;
 function layEdit(on){document.body.classList.toggle('layEdit',on);$('layBar').classList.toggle('hide',!on);if(on){if(!$('act').innerHTML)$('act').innerHTML=actHTML({k:'npc',t:LL('Ação','Action')});paused=true}else{paused=false;laySave()}}
-document.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('layEdit'))return;if(e.target.closest('#layBar'))return;const el=LAYIDS.map($).find(q=>q&&q.contains(e.target));if(!el)return;
- e.preventDefault();e.stopPropagation();layEd={id:el.id,x:e.clientX,y:e.clientY,p:e.pointerId,o:[...(LAY[el.id]||[0,0])]}},true);
-document.addEventListener('pointermove',e=>{if(!layEd||e.pointerId!==layEd.p)return;e.preventDefault();e.stopPropagation();LAY[layEd.id]=[layEd.o[0]+e.clientX-layEd.x,layEd.o[1]+e.clientY-layEd.y];layApply()},true);
-['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(layEd&&e.pointerId===layEd.p){e.stopPropagation();layEd=null;laySave()}},true));
+const LP=new Map();let layPin=null;
+const layFind=t=>LAYIDS.map($).find(q=>q&&q.contains(t));
+document.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('layEdit'))return;if(e.target.closest('#layBar'))return;
+ if(layEd&&e.pointerId!==layEd.p){LP.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=LP.get(layEd.p);if(a){const L=LAY[layEd.id]||[0,0,1];layPin={id:layEd.id,a:layEd.p,b:e.pointerId,d0:Math.max(20,Math.hypot(a.x-e.clientX,a.y-e.clientY)),s0:L[2]||1}}e.preventDefault();e.stopPropagation();return}
+ const el=layFind(e.target);if(!el)return;e.preventDefault();e.stopPropagation();LP.set(e.pointerId,{x:e.clientX,y:e.clientY});const L=LAY[el.id]||[0,0,1];layEd={id:el.id,x:e.clientX,y:e.clientY,p:e.pointerId,o:[L[0]||0,L[1]||0],s:L[2]||1}},true);
+document.addEventListener('pointermove',e=>{if(!LP.has(e.pointerId))return;LP.set(e.pointerId,{x:e.clientX,y:e.clientY});e.preventDefault();e.stopPropagation();
+ if(layPin){const a=LP.get(layPin.a),b=LP.get(layPin.b);if(a&&b){const L=LAY[layPin.id]||[0,0,1];L[2]=clamp(layPin.s0*Math.hypot(a.x-b.x,a.y-b.y)/layPin.d0,.5,2.6);LAY[layPin.id]=L;layApply()}return}
+ if(layEd&&e.pointerId===layEd.p){const L=LAY[layEd.id]||[0,0,1];LAY[layEd.id]=[layEd.o[0]+e.clientX-layEd.x,layEd.o[1]+e.clientY-layEd.y,L[2]||1];layApply()}},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(!LP.has(e.pointerId))return;LP.delete(e.pointerId);e.stopPropagation();
+ if(layPin&&(e.pointerId===layPin.a||e.pointerId===layPin.b)){const keep=e.pointerId===layPin.a?layPin.b:layPin.a,q=LP.get(keep);layPin=null;if(q){const L=LAY[layEd.id]||[0,0,1];layEd={...layEd,p:keep,x:q.x,y:q.y,o:[L[0]||0,L[1]||0]}}else layEd=null;laySave();return}
+ if(layEd&&e.pointerId===layEd.p){layEd=null;laySave()}},true));
+addEventListener('wheel',e=>{if(!document.body.classList.contains('layEdit'))return;const el=layFind(e.target);if(!el)return;e.preventDefault();const L=LAY[el.id]||[0,0,1];L[2]=clamp((L[2]||1)*(e.deltaY<0?1.06:.94),.5,2.6);LAY[el.id]=L;layApply();laySave()},{passive:false});
 ['click','touchstart'].forEach(t=>document.addEventListener(t,e=>{if(document.body.classList.contains('layEdit')&&!e.target.closest('#layBar')&&LAYIDS.some(id=>$(id)&&$(id).contains(e.target))){e.preventDefault();e.stopPropagation()}},{capture:true,passive:false}));
 $('mLay').onclick=()=>{$('menu').classList.remove('on');layEdit(true)};
 $('layOk').onclick=()=>layEdit(false);
